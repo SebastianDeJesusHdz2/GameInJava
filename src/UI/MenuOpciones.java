@@ -77,6 +77,7 @@ public class MenuOpciones extends GameState {
                 VolumeManager.setVolume(volume / 100f);
                 break;
             case 1:
+                musicPlayer.stop();
                 gsm.setState(GameStateManager.CONTROLES);
                 break;
             case 2:

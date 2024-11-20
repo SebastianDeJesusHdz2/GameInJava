@@ -14,7 +14,7 @@ public class MenuPrincipal extends GameState {
     private int currentChoice = 0;
     private String[] mainOptions = {
             "Niveles",
-            "Opciones/Ayuda",
+            "Opciones",
             "Salir"
     };
     private Color titleColor;
