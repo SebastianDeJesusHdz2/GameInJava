@@ -1,0 +1,66 @@
+package Niveles;
+
+import Fisica.TileMap;
+import MainPackage.*;
+import Graficos.*;
+import Entidades.*;
+import Musica.MusicPlayer;
+import Musica.VolumeManager;
+import java.awt.*;
+import java.awt.event.KeyEvent;
+
+public class Level3State extends GameState {
+    private TileMap tileMap;
+    private BackgroundN bg;
+    private Player player;
+    private MusicPlayer musicPlayer;
+    public Level3State(GameStateManager gsm) {
+        this.gsm = gsm;
+        init();
+    }
+    public void init() {
+        tileMap = new TileMap(30);
+        tileMap.loadTiles("/Tileset/escenario.png");
+        tileMap.loadMap("/Niveles/level3-1.map");
+        tileMap.setPosition(0, 0);
+        tileMap.setTween(1);
+        bg = new BackgroundN("/BackgroundN/N1.png", 1, 10752, 720, 1280, 720);
+        player = new Player(tileMap);
+        player.setPosition(100, 616);
+        musicPlayer = new MusicPlayer("/Music/e.q.citymix3.wav");
+    }
+    public void update() {
+        player.update();
+        tileMap.setPosition(
+                GamePanel.WIDTH / 2 - player.getx(),
+                GamePanel.HEIGHT / 2 - player.gety()
+        );
+        bg.setPosition(tileMap.getx(), tileMap.gety());
+    }
+    public void draw(Graphics2D g) {
+        bg.draw(g);
+        tileMap.draw(g);
+        player.draw(g);
+    }
+    public void keyPressed(int k) {
+        if (k == KeyEvent.VK_LEFT) player.setLeft(true);
+        if (k == KeyEvent.VK_RIGHT) player.setRight(true);
+        if (k == KeyEvent.VK_W) player.setJumping(true);
+        if (k == KeyEvent.VK_R) player.setPunching(true);
+        if (k == KeyEvent.VK_M) {
+            musicPlayer.playLoop();
+            VolumeManager.registerMusicPlayer(musicPlayer);
+        }
+        if (k == KeyEvent.VK_ESCAPE) {
+            musicPlayer.stop();
+            gsm.setState(GameStateManager.MENULEVELS);
+        }
+    }
+    public void keyReleased(int k) {
+        if (k == KeyEvent.VK_LEFT) player.setLeft(false);
+        if (k == KeyEvent.VK_RIGHT) player.setRight(false);
+        if (k == KeyEvent.VK_W) player.setJumping(false);
+        if (k == KeyEvent.VK_R) player.setPunching(false);
+    }
+}
+
