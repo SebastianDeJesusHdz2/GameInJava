@@ -26,21 +26,23 @@ public class Level3State extends GameState {
         tileMap.setTween(1);
         bg = new BackgroundN("/BackgroundN/N1.png", 1, 10752, 720, 1280, 720);
         player = new Player(tileMap);
-        player.setPosition(100, 616);
+        player.setPosition(100, 316);
         musicPlayer = new MusicPlayer("/Music/e.q.citymix3.wav");
     }
     public void update() {
         player.update();
         tileMap.setPosition(
-                GamePanel.WIDTH / 2 - player.getx(),
-                GamePanel.HEIGHT / 2 - player.gety()
+                GamePanel.WIDTH / 4 - player.getx(),
+                GamePanel.HEIGHT / 4 - player.gety()
         );
         bg.setPosition(tileMap.getx(), tileMap.gety());
     }
     public void draw(Graphics2D g) {
         bg.draw(g);
+        g.scale(2.00,2.00);
         tileMap.draw(g);
         player.draw(g);
+        g.scale(0.5,0.5);
     }
     public void keyPressed(int k) {
         if (k == KeyEvent.VK_LEFT) player.setLeft(true);

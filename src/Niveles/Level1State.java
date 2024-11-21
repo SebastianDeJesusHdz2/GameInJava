@@ -64,8 +64,8 @@ public class Level1State extends GameState {
         }
         // Actualiza la posición del mapa según la posición del jugador
         tileMap.setPosition(
-                GamePanel.WIDTH / 2 - player.getx(),
-                GamePanel.HEIGHT / 2 - player.gety()
+                GamePanel.WIDTH / 4 - player.getx(),
+                GamePanel.HEIGHT / 4 - player.gety()
         );
 
         bg.setPosition(tileMap.getx(), tileMap.gety());
