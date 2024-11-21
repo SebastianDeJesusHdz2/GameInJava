@@ -35,16 +35,16 @@ public class Level1State extends GameState {
         bg = new BackgroundN("/BackgroundN/N1.png", 1, 10752, 720, 1280, 720);
 
         player = new Player(tileMap);
-        player.setPosition(100, 616);
+        player.setPosition(100, 316);
 
         slimes = new ArrayList<>(); // Inicializa la lista de slimes
 
         // Agrega slimes con posiciones específicas
         slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png"));
-        slimes.get(0).setPosition(400, 616); // Posición inicial del primer slime
+        slimes.get(0).setPosition(400, 316); // Posición inicial del primer slime
 
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png"));
-        slimes.get(1).setPosition(800, 616); // Posición inicial del segundo slime
+        slimes.get(1).setPosition(800, 316); // Posición inicial del segundo slime
 
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         try {
@@ -90,6 +90,7 @@ public class Level1State extends GameState {
 
     public void draw(Graphics2D g) {
         bg.draw(g);
+        g.scale(2.00,2.00);
         tileMap.draw(g);
         player.draw(g);
 
@@ -102,6 +103,7 @@ public class Level1State extends GameState {
         for (int i = 0; i < health; i++) {
             g.drawImage(healthBar, 10 + i * barWidth, 10, null);
         }
+        g.scale(0.5,0.5);
     }
 
     public void keyPressed(int k) {

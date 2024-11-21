@@ -31,7 +31,7 @@ public class TileMap {
         this.tileSize = tileSize;
         numRowsToDraw = GamePanel.HEIGHT / tileSize + 2;
         numColsToDraw = GamePanel.WIDTH / tileSize + 2;
-        tween = 1;
+        tween = 0.07;
     }
     public void loadTiles(String s) {
         try {
