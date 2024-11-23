@@ -1,12 +1,14 @@
 package Niveles;
 
 import Fisica.TileMap;
+import Interfaces.GameOverScreen;
 import Interfaces.MenuPausa;
 import MainPackage.*;
 import Graficos.*;
 import Entidades.*;
 import Musica.MusicPlayer;
 import java.awt.*;
+import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
 public class Level1State extends GameState {
@@ -18,8 +20,14 @@ public class Level1State extends GameState {
     private HUD hud;
     private ManejadorTeclas Manejadorteclas;
     private MenuPausa Menupausa;
+    private int lives;
+    private GameOverScreen gameOverScreen;
+    private boolean gameOver;
     public Level1State(GameStateManager gsm) {
         this.gsm = gsm;
+        this.lives = 3;
+        this.gameOverScreen = new GameOverScreen("/Backgrounds/GameOver.png");
+        this.gameOver = false;
         init();
     }
     public void init() {
@@ -43,6 +51,13 @@ public class Level1State extends GameState {
     }
 
     public void update() {
+        if (gameOver) {
+            if (gameOverScreen.isExitSelected()) {
+                musicPlayer.stop();
+                gsm.setState(GameStateManager.MENULEVELS);
+            }
+            return;
+        }
         if (Menupausa.isPaused()) {
             if (Menupausa.isExitTriggered()) {
                 musicPlayer.stop();
@@ -52,8 +67,12 @@ public class Level1State extends GameState {
         }
         player.update();
         if (player.isDead()) {
-            musicPlayer.stop();
-            gsm.setState(GameStateManager.MENULEVELS);
+            lives--;
+            if (lives > 0) {
+                init();
+            } else {
+                gameOver = true;
+            }
             return;
         }
         tileMap.setPosition(
@@ -79,6 +98,10 @@ public class Level1State extends GameState {
     }
 
     public void draw(Graphics2D g) {
+        if (gameOver) {
+            gameOverScreen.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
+            return;
+        }
         bg.draw(g);
         g.scale(2.00,2.00);
         tileMap.draw(g);
@@ -96,6 +119,12 @@ public class Level1State extends GameState {
         return Menupausa;
     }
     public void keyPressed(int k) {
+        if (gameOver) {
+            if (k == KeyEvent.VK_ENTER) {
+                gameOverScreen.toggleExitOption();
+            }
+            return;
+        }
         Manejadorteclas.keyPressed(k);
     }
     public void keyReleased(int k) {
