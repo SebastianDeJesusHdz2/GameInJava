@@ -1,7 +1,6 @@
 package Interfaces;
 
 import Graficos.Background;
-import Graficos.BackgroundN;
 import java.awt.*;
 import java.io.InputStream;
 

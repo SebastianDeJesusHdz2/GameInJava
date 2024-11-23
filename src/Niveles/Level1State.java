@@ -49,7 +49,6 @@ public class Level1State extends GameState {
         Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm, this);
         Menupausa = new MenuPausa();
     }
-
     public void update() {
         if (gameOver) {
             if (gameOverScreen.isExitSelected()) {
@@ -96,7 +95,6 @@ public class Level1State extends GameState {
             }
         }
     }
-
     public void draw(Graphics2D g) {
         if (gameOver) {
             gameOverScreen.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
@@ -106,8 +104,6 @@ public class Level1State extends GameState {
         g.scale(2.00,2.00);
         tileMap.draw(g);
         player.draw(g);
-
-        // Dibuja los slimes
         for (Slime s : slimes) {
             s.draw(g);
         }
