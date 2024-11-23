@@ -5,12 +5,8 @@ import MainPackage.*;
 import Graficos.*;
 import Entidades.*;
 import Musica.MusicPlayer;
-import Musica.VolumeManager;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
-import java.awt.event.KeyEvent;
-import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 
 public class Level1State extends GameState {
