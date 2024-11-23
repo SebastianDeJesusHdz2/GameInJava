@@ -70,7 +70,7 @@ public class Player extends MapObject {
         animation.setDelay(400);
     }
     public void hit(int damage) {
-        if (flinching) return;
+        if (flinching || punching) return;
         health -= damage;
         if (health <= 0) {
             health = 0;
