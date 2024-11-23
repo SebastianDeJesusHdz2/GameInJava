@@ -19,7 +19,7 @@ public class Slime extends MapObject {
     private boolean hurting;
     private boolean onGround;
     private ArrayList<BufferedImage[]> sprites;
-    private final int[] numFrames = {7, 11, 20, 12}; // IDLE, HURT, JUMP, DEATH
+    private final int[] numFrames = {7, 11, 20, 6}; // IDLE, HURT, JUMP, DEATH
     private static final int IDLE = 0;
     private static final int HURT = 1;
     private static final int JUMP = 2;

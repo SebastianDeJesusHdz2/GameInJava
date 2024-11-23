@@ -24,7 +24,7 @@ public class Level3State extends GameState {
         tileMap.loadMap("/Niveles/level3-1.map");
         tileMap.setPosition(0, 0);
         tileMap.setTween(1);
-        bg = new BackgroundN("/BackgroundN/N1.png", 1, 10752, 720, 1280, 720);
+        bg = new BackgroundN("/BackgroundN/N3.png", 1, 6000, 720, 1280, 720);
         player = new Player(tileMap);
         player.setPosition(100, 316);
         musicPlayer = new MusicPlayer("/Music/e.q.citymix3.wav");
