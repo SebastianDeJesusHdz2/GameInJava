@@ -1,6 +1,7 @@
 package Niveles;
 
 import Fisica.TileMap;
+import Interfaces.MenuPausa;
 import MainPackage.*;
 import Graficos.*;
 import Entidades.*;
@@ -17,6 +18,7 @@ public class Level1State extends GameState {
     private MusicPlayer musicPlayer;
     private HUD hud;
     private ManejadorTeclas Manejadorteclas;
+    private MenuPausa Menupausa;
     public Level1State(GameStateManager gsm) {
         this.gsm = gsm;
         init();
@@ -45,10 +47,18 @@ public class Level1State extends GameState {
 
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         hud = new HUD(player);
-        Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm);
+        Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm, this);
+        Menupausa = new MenuPausa();
     }
 
     public void update() {
+        if (Menupausa.isPaused()) {
+            if (Menupausa.isExitTriggered()) {
+                musicPlayer.stop();
+                gsm.setState(GameStateManager.MENULEVELS); // Cambia al menú niveles
+            }
+            return; // Bloquea la lógica del juego mientras está pausado
+        }
         player.update();
 
         if (player.isDead()) {
@@ -64,7 +74,6 @@ public class Level1State extends GameState {
 
         bg.setPosition(tileMap.getx(), tileMap.gety());
 
-        // Actualiza los slimes
         for (int i = 0; i < slimes.size(); i++) {
             Slime s = slimes.get(i);
             s.update(player);
@@ -73,11 +82,11 @@ public class Level1State extends GameState {
                 i--;
             }
             if (player.intersects(s) && player.isPunching() && !s.isDead()) {
-                s.hit(player.getPunchDamage()); // Aplica daño al slime
+                s.hit(player.getPunchDamage());
             }
             if (s.intersects(player) && !s.isDead()) {
-                player.setHit(true); // Marca al jugador como golpeado
-                player.hit(s.getDamage()); // Aplica daño
+                player.setHit(true);
+                player.hit(s.getDamage());
             }
         }
     }
@@ -94,8 +103,11 @@ public class Level1State extends GameState {
         }
         hud.draw(g);
         g.scale(0.5,0.5);
+        Menupausa.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
     }
-
+    public MenuPausa getPauseMenu() {
+        return Menupausa;
+    }
     public void keyPressed(int k) {
         Manejadorteclas.keyPressed(k);
     }
