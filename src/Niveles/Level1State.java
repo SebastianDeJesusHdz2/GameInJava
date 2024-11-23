@@ -19,7 +19,7 @@ public class Level1State extends GameState {
     private Player player;
     private ArrayList<Slime> slimes; // Lista de enemigos
     private MusicPlayer musicPlayer;
-    private BufferedImage healthBar;
+    private HUD hud;
     public Level1State(GameStateManager gsm) {
         this.gsm = gsm;
         init();
@@ -47,11 +47,7 @@ public class Level1State extends GameState {
         slimes.get(1).setPosition(800, 316); // Posición inicial del segundo slime
 
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
-        try {
-            healthBar = ImageIO.read(getClass().getResourceAsStream("/TileSet/HealthBar1.png"));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+        hud = new HUD(player);
     }
 
     public void update() {
@@ -98,11 +94,7 @@ public class Level1State extends GameState {
         for (Slime s : slimes) {
             s.draw(g);
         }
-        int health = player.getHealth();
-        int barWidth = healthBar.getWidth();
-        for (int i = 0; i < health; i++) {
-            g.drawImage(healthBar, 10 + i * barWidth, 10, null);
-        }
+        hud.draw(g);
         g.scale(0.5,0.5);
     }
 
