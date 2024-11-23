@@ -20,6 +20,7 @@ public class Level1State extends GameState {
     private ArrayList<Slime> slimes; // Lista de enemigos
     private MusicPlayer musicPlayer;
     private HUD hud;
+    private ManejadorTeclas Manejadorteclas;
     public Level1State(GameStateManager gsm) {
         this.gsm = gsm;
         init();
@@ -48,6 +49,7 @@ public class Level1State extends GameState {
 
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         hud = new HUD(player);
+        Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm);
     }
 
     public void update() {
@@ -99,24 +101,10 @@ public class Level1State extends GameState {
     }
 
     public void keyPressed(int k) {
-        if (k == KeyEvent.VK_LEFT) player.setLeft(true);
-        if (k == KeyEvent.VK_RIGHT) player.setRight(true);
-        if (k == KeyEvent.VK_W) player.setJumping(true);
-        if (k == KeyEvent.VK_R) player.setPunching(true);
-        if (k == KeyEvent.VK_M) {
-            musicPlayer.playLoop();
-            VolumeManager.registerMusicPlayer(musicPlayer);
-        }
-        if (k == KeyEvent.VK_ESCAPE) {
-            musicPlayer.stop();
-            gsm.setState(GameStateManager.MENULEVELS);
-        }
+        Manejadorteclas.keyPressed(k);
     }
     public void keyReleased(int k) {
-        if (k == KeyEvent.VK_LEFT) player.setLeft(false);
-        if (k == KeyEvent.VK_RIGHT) player.setRight(false);
-        if (k == KeyEvent.VK_W) player.setJumping(false);
-        if (k == KeyEvent.VK_R) player.setPunching(false);
+        Manejadorteclas.keyReleased(k);
     }
 }
 
