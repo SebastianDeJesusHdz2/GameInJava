@@ -32,7 +32,7 @@ public class Level1State extends GameState {
     }
     public void init() {
         tileMap = new TileMap(30);
-        tileMap.loadTiles("/Tileset/escenario.png");
+        tileMap.loadTiles("/Tileset/escenarioN1.png");
         tileMap.loadMap("/Niveles/level1-1.map");
         tileMap.setPosition(0, 0);
         tileMap.setTween(1);
@@ -43,7 +43,7 @@ public class Level1State extends GameState {
         slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png"));
         slimes.get(0).setPosition(400, 316);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png"));
-        slimes.get(1).setPosition(800, 316);
+        slimes.get(1).setPosition(1000, 316);
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         hud = new HUD(player);
         Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm, this);
