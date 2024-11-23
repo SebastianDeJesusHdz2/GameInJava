@@ -3,10 +3,10 @@ package MainPackage;
 import Niveles.Level1State;
 import Niveles.Level2State;
 import Niveles.Level3State;
-import UI.Controles;
-import UI.MenuNiveles;
-import UI.MenuOpciones;
-import UI.MenuPrincipal;
+import Menus.Controles;
+import Menus.MenuNiveles;
+import Menus.MenuOpciones;
+import Menus.MenuPrincipal;
 import java.util.ArrayList;
 
 public class GameStateManager {

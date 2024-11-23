@@ -1,4 +1,4 @@
-package UI;
+package Menus;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;

@@ -1,96 +1,84 @@
-package UI;
+package Menus;
 
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.io.InputStream;
-
 import Graficos.Background;
 import MainPackage.GameState;
 import MainPackage.GameStateManager;
 import Musica.MusicPlayer;
 import Musica.VolumeManager;
 
-public class MenuOpciones extends GameState {
+public class MenuPrincipal extends GameState {
     private Background bg;
     private int currentChoice = 0;
-    private String[] options = {
-            "Volumen",
-            "Controles",
-            "Volver"
+    private String[] mainOptions = {
+            "Niveles",
+            "Opciones",
+            "Salir"
     };
     private Color titleColor;
     private Font titleFont;
     private Font menuFont;
-    private int volume = 40;
     private MusicPlayer musicPlayer;
-    public MenuOpciones(GameStateManager gsm) {
+    private MusicPlayer savedMusicPlayer;
+    public MenuPrincipal(GameStateManager gsm) {
         this.gsm = gsm;
         try {
-            bg = new Background("/Backgrounds/menuopciones.gif", 1);
+            bg = new Background("/Backgrounds/menu.gif", 1);
             bg.setPosition(1280, 720);
-            bg.setVector(0, 0);
-            titleColor = new Color(0, 0, 0, 255);
+            bg.setVector(-0.5, 0);
+            titleColor = new Color(255, 255, 255);
             InputStream is = getClass().getResourceAsStream("/fonts/CyberpunkCraftpixPixel.otf");
             Font customFont = Font.createFont(Font.TRUETYPE_FONT, is);
             titleFont = customFont.deriveFont(Font.PLAIN, 45);
             is = getClass().getResourceAsStream("/fonts/PixeloidSans-Bold.ttf");
             customFont = Font.createFont(Font.TRUETYPE_FONT, is);
             menuFont = customFont.deriveFont(Font.PLAIN, 32);
+            musicPlayer = new MusicPlayer("/Music/Menu.wav");
+            musicPlayer.playLoop();
+            VolumeManager.registerMusicPlayer(musicPlayer);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
-    @Override
-    public void init() {
-        musicPlayer = new MusicPlayer("/Music/e.q.citymix3.wav");
-        musicPlayer.playLoop();
-        VolumeManager.registerMusicPlayer(musicPlayer);
-    }
-    @Override
+    public void init() {}
     public void update() {
         bg.update();
     }
-    @Override
     public void draw(Graphics2D g) {
         bg.draw(g);
         g.setColor(titleColor);
         g.setFont(titleFont);
-        g.drawString("Opciones", 560, 320);
+        g.drawString("Hikari Rebellion", 460, 320);
         g.setFont(menuFont);
-        for (int i = 0; i < options.length; i++) {
+        for (int i = 0; i < mainOptions.length; i++) {
             if (i == currentChoice) {
                 g.setColor(Color.ORANGE);
             } else {
                 g.setColor(Color.GREEN);
             }
-            g.drawString(options[i], 600, 360 + i * 30);
-        }
-        if (currentChoice == 0) {
-            g.setColor(Color.WHITE);
-            g.drawString("Volumen: " + volume + "%", 600, 450);
+            g.drawString(mainOptions[i], 600, 360 + i * 30);
         }
     }
     private void select() {
         switch (currentChoice) {
             case 0:
-                volume = (volume + 10) % 110;
-                VolumeManager.setVolume(volume / 100f);
+                savedMusicPlayer=musicPlayer;
+                musicPlayer.stop();
+                gsm.setState(GameStateManager.MENULEVELS);
                 break;
             case 1:
+                savedMusicPlayer=musicPlayer;
                 musicPlayer.stop();
-                gsm.setState(GameStateManager.CONTROLES);
+                gsm.setState(GameStateManager.MENUOPCIONES);
                 break;
             case 2:
-                gsm.setState(GameStateManager.MENUSTATE);
-                GameState menuPrincipal = gsm.getGameState(GameStateManager.MENUSTATE);
-                if (menuPrincipal instanceof MenuPrincipal) {
-                    ((MenuPrincipal) menuPrincipal).onReturnToMenuPrincipal();
-                }
                 musicPlayer.stop();
+                System.exit(0);
                 break;
         }
     }
-    @Override
     public void keyPressed(int k) {
         if (k == KeyEvent.VK_ENTER) {
             select();
@@ -98,16 +86,21 @@ public class MenuOpciones extends GameState {
         if (k == KeyEvent.VK_UP) {
             currentChoice--;
             if (currentChoice == -1) {
-                currentChoice = options.length - 1;
+                currentChoice = mainOptions.length - 1;
             }
         }
         if (k == KeyEvent.VK_DOWN) {
             currentChoice++;
-            if (currentChoice == options.length) {
+            if (currentChoice == mainOptions.length) {
                 currentChoice = 0;
             }
         }
     }
-    @Override
     public void keyReleased(int k) {}
+    public void onReturnToMenuPrincipal() {
+        if (savedMusicPlayer != null) {
+            musicPlayer=savedMusicPlayer;
+            musicPlayer.playLoop();
+        }
+    }
 }
