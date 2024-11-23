@@ -1,7 +1,6 @@
 package Graficos;
 
 import MainPackage.GamePanel;
-
 import javax.swing.*;
 import java.awt.*;
 

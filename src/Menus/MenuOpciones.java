@@ -3,7 +3,6 @@ package Menus;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.io.InputStream;
-
 import Graficos.Background;
 import MainPackage.GameState;
 import MainPackage.GameStateManager;

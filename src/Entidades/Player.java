@@ -29,7 +29,6 @@ public class Player extends MapObject {
     private static final int RUN = 2;
     private static final int PUNCH = 3;
     private static final int HIT = 4;
-
     public Player(TileMap tm) {
         super(tm);
         width = 30;

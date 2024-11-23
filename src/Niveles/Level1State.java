@@ -6,7 +6,6 @@ import MainPackage.*;
 import Graficos.*;
 import Entidades.*;
 import Musica.MusicPlayer;
-
 import java.awt.*;
 import java.util.ArrayList;
 
@@ -14,7 +13,7 @@ public class Level1State extends GameState {
     private TileMap tileMap;
     private BackgroundN bg;
     private Player player;
-    private ArrayList<Slime> slimes; // Lista de enemigos
+    private ArrayList<Slime> slimes;
     private MusicPlayer musicPlayer;
     private HUD hud;
     private ManejadorTeclas Manejadorteclas;
@@ -23,28 +22,20 @@ public class Level1State extends GameState {
         this.gsm = gsm;
         init();
     }
-
     public void init() {
         tileMap = new TileMap(30);
         tileMap.loadTiles("/Tileset/escenario.png");
         tileMap.loadMap("/Niveles/level1-1.map");
         tileMap.setPosition(0, 0);
         tileMap.setTween(1);
-
         bg = new BackgroundN("/BackgroundN/N1.png", 1, 6000, 720, 1280, 720);
-
         player = new Player(tileMap);
         player.setPosition(100, 316);
-
-        slimes = new ArrayList<>(); // Inicializa la lista de slimes
-
-        // Agrega slimes con posiciones específicas
+        slimes = new ArrayList<>();
         slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png"));
-        slimes.get(0).setPosition(400, 316); // Posición inicial del primer slime
-
+        slimes.get(0).setPosition(400, 316);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png"));
-        slimes.get(1).setPosition(800, 316); // Posición inicial del segundo slime
-
+        slimes.get(1).setPosition(800, 316);
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         hud = new HUD(player);
         Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm, this);
@@ -55,25 +46,21 @@ public class Level1State extends GameState {
         if (Menupausa.isPaused()) {
             if (Menupausa.isExitTriggered()) {
                 musicPlayer.stop();
-                gsm.setState(GameStateManager.MENULEVELS); // Cambia al menú niveles
+                gsm.setState(GameStateManager.MENULEVELS);
             }
-            return; // Bloquea la lógica del juego mientras está pausado
+            return;
         }
         player.update();
-
         if (player.isDead()) {
             musicPlayer.stop();
             gsm.setState(GameStateManager.MENULEVELS);
             return;
         }
-        // Actualiza la posición del mapa según la posición del jugador
         tileMap.setPosition(
                 GamePanel.WIDTH / 4 - player.getx(),
                 GamePanel.HEIGHT / 4 - player.gety()
         );
-
         bg.setPosition(tileMap.getx(), tileMap.gety());
-
         for (int i = 0; i < slimes.size(); i++) {
             Slime s = slimes.get(i);
             s.update(player);
