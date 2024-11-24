@@ -33,6 +33,18 @@ public class TileMap {
         numColsToDraw = GamePanel.WIDTH / tileSize + 2;
         tween = 0.07;
     }
+    public int getRawValue(int row, int col) {
+        if (row < 0 || row >= map.length || col < 0 || col >= map[0].length) {
+            return -1; // Valor fuera de los límites
+        }
+        return map[row][col];
+    }
+    public int getNumRows() {
+        return numRows;
+    }
+    public int getNumCols() {
+        return numCols;
+    }
     public void loadTiles(String s) {
         try {
             tileset = ImageIO.read(

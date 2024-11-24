@@ -1,8 +1,7 @@
 package Niveles;
 
 import Fisica.TileMap;
-import Interfaces.GameOverScreen;
-import Interfaces.MenuPausa;
+import Interfaces.*;
 import MainPackage.*;
 import Graficos.*;
 import Entidades.*;
@@ -22,12 +21,16 @@ public class Level1State extends GameState {
     private MenuPausa Menupausa;
     private int lives;
     private GameOverScreen gameOverScreen;
+    private VictoryScreen victoryScreen;
     private boolean gameOver;
+    private boolean victory;
     public Level1State(GameStateManager gsm) {
         this.gsm = gsm;
         this.lives = 3;
         this.gameOverScreen = new GameOverScreen("/Backgrounds/GameOver.png");
+        this.victoryScreen = new VictoryScreen("/Backgrounds/Win.png");
         this.gameOver = false;
+        this.victory = false;
         init();
     }
     public void init() {
@@ -57,6 +60,13 @@ public class Level1State extends GameState {
             }
             return;
         }
+        if (victory) {
+            if (victoryScreen.isExitSelected()) {
+                musicPlayer.stop();
+                gsm.setState(GameStateManager.MENULEVELS);
+            }
+            return;
+        }
         if (Menupausa.isPaused()) {
             if (Menupausa.isExitTriggered()) {
                 musicPlayer.stop();
@@ -72,6 +82,16 @@ public class Level1State extends GameState {
             } else {
                 gameOver = true;
             }
+            return;
+        }
+        int currentRow = player.gety() / tileMap.getTileSize();
+        int currentCol = player.getx() / tileMap.getTileSize();
+        if (currentRow < 0 || currentRow >= tileMap.getNumRows() ||
+                currentCol < 0 || currentCol >= tileMap.getNumCols()) {
+            return;
+        }
+        if (tileMap.getRawValue(currentRow, currentCol) == 24) {
+            victory = true;
             return;
         }
         tileMap.setPosition(
@@ -100,6 +120,10 @@ public class Level1State extends GameState {
             gameOverScreen.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
             return;
         }
+        if (victory) {
+            victoryScreen.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
+            return;
+        }
         bg.draw(g);
         g.scale(2.00,2.00);
         tileMap.draw(g);
@@ -118,6 +142,12 @@ public class Level1State extends GameState {
         if (gameOver) {
             if (k == KeyEvent.VK_ENTER) {
                 gameOverScreen.toggleExitOption();
+            }
+            return;
+        }
+        if (victory) {
+            if (k == KeyEvent.VK_ENTER) {
+                victoryScreen.toggleExitOption();
             }
             return;
         }
