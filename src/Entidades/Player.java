@@ -75,6 +75,7 @@ public class Player extends MapObject {
             health = 0;
             dead = true;
         }
+        hit = true;
         flinching = true;
         flinchTimer = System.nanoTime();
     }
@@ -146,7 +147,7 @@ public class Player extends MapObject {
             if (currentAction != HIT) {
                 currentAction = HIT;
                 animation.setFrames(sprites.get(HIT));
-                animation.setDelay(200);
+                animation.setDelay(100);
             }
             if (animation.hasPlayedOnce()) hit = false;
         } else if (punching) {

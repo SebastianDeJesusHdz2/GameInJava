@@ -43,10 +43,26 @@ public class Level1State extends GameState {
         player = new Player(tileMap);
         player.setPosition(100, 316);
         slimes = new ArrayList<>();
-        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png"));
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
         slimes.get(0).setPosition(400, 316);
-        slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png"));
-        slimes.get(1).setPosition(1000, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
+        slimes.get(1).setPosition(700, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
+        slimes.get(2).setPosition(1000, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
+        slimes.get(3).setPosition(1700, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
+        slimes.get(4).setPosition(2600, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
+        slimes.get(5).setPosition(3000, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
+        slimes.get(6).setPosition(3400, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(7).setPosition(3900, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(8).setPosition(4400, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(9).setPosition(4700, 316);
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         hud = new HUD(player);
         Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm, this);
@@ -101,17 +117,20 @@ public class Level1State extends GameState {
         bg.setPosition(tileMap.getx(), tileMap.gety());
         for (int i = 0; i < slimes.size(); i++) {
             Slime s = slimes.get(i);
-            s.update(player);
+            s.update(player); // Actualiza comportamiento del slime
+            // Verificar si el slime está muerto
             if (s.isDead()) {
                 slimes.remove(i);
                 i--;
+                continue;
             }
+            // Daño al jugador si lo toca
+            if (s.intersects(player) && !player.isPunching()) {
+                player.hit(s.getDamage());
+            }
+            // Golpear slime si el jugador lo ataca
             if (player.intersects(s) && player.isPunching() && !s.isDead()) {
                 s.hit(player.getPunchDamage());
-            }
-            if (s.intersects(player) && !s.isDead()) {
-                player.setHit(true);
-                player.hit(s.getDamage());
             }
         }
     }

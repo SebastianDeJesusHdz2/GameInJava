@@ -20,13 +20,13 @@ public class VictoryScreen {
         g.fillRect(0, 0, width, height);
         Font customFont;
         try {
-            InputStream is = getClass().getResourceAsStream("/fonts/PixeloidMono.ttf");
+            InputStream is = getClass().getResourceAsStream("/fonts/CyberpunkCraftpixPixel.otf");
             customFont = Font.createFont(Font.TRUETYPE_FONT, is);
         } catch (Exception e) {
             customFont = new Font("Arial", Font.BOLD, 40);
         }
         g.setFont(customFont.deriveFont(40f));
-        g.setColor(Color.BLACK);
+        g.setColor(Color.WHITE);
         String gameOverText = "!Ganaste¡";
         int textWidth = g.getFontMetrics().stringWidth(gameOverText);
         g.drawString(gameOverText, (width - textWidth) / 2, height / 2 - 40);
