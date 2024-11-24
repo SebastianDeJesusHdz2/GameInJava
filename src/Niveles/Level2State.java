@@ -20,7 +20,7 @@ public class Level2State extends GameState {
     }
     public void init() {
         tileMap = new TileMap(30);
-        tileMap.loadTiles("/Tileset/escenario.png");
+        tileMap.loadTiles("/Tileset/escenarioN2.png");
         tileMap.loadMap("/Niveles/level2-1.map");
         tileMap.setPosition(0, 0);
         tileMap.setTween(1);
@@ -65,3 +65,4 @@ public class Level2State extends GameState {
         if (k == KeyEvent.VK_R) player.setPunching(false);
     }
 }
+

@@ -117,18 +117,15 @@ public class Level1State extends GameState {
         bg.setPosition(tileMap.getx(), tileMap.gety());
         for (int i = 0; i < slimes.size(); i++) {
             Slime s = slimes.get(i);
-            s.update(player); // Actualiza comportamiento del slime
-            // Verificar si el slime está muerto
+            s.update(player);
             if (s.isDead()) {
                 slimes.remove(i);
                 i--;
                 continue;
             }
-            // Daño al jugador si lo toca
             if (s.intersects(player) && !player.isPunching()) {
                 player.hit(s.getDamage());
             }
-            // Golpear slime si el jugador lo ataca
             if (player.intersects(s) && player.isPunching() && !s.isDead()) {
                 s.hit(player.getPunchDamage());
             }

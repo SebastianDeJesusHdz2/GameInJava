@@ -20,7 +20,7 @@ public class Level3State extends GameState {
     }
     public void init() {
         tileMap = new TileMap(30);
-        tileMap.loadTiles("/Tileset/escenario.png");
+        tileMap.loadTiles("/Tileset/escenarioN3.png");
         tileMap.loadMap("/Niveles/level3-1.map");
         tileMap.setPosition(0, 0);
         tileMap.setTween(1);

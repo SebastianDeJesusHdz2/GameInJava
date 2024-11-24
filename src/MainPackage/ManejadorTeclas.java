@@ -5,6 +5,9 @@ import Interfaces.MenuPausa;
 import Musica.MusicPlayer;
 import Musica.VolumeManager;
 import Niveles.Level1State;
+import Niveles.Level2State;
+import Niveles.Level3State;
+
 import java.awt.event.KeyEvent;
 
 public class ManejadorTeclas {
