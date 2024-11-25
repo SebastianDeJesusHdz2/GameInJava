@@ -1,5 +1,7 @@
 package MainPackage;
 
+import Interfaces.GameOverScreen;
+import Interfaces.VictoryScreen;
 import Niveles.Level1State;
 import Niveles.Level2State;
 import Niveles.Level3State;
@@ -19,6 +21,8 @@ public class GameStateManager {
     public static final int LEVEL1STATE = 4;
     public static final int LEVEL2STATE = 5;
     public static final int LEVEL3STATE = 6;
+    public static final int GAMEOVER = 7;
+    public static final int VICTORY = 8;
     public GameStateManager() {
         gameStates = new ArrayList<GameState>();
         currentState = MENUSTATE;
@@ -29,6 +33,8 @@ public class GameStateManager {
         gameStates.add(new Level1State(this));
         gameStates.add(new Level2State(this));
         gameStates.add(new Level3State(this));
+        gameStates.add(new GameOverScreen(this));
+        gameStates.add(new VictoryScreen(this));
     }
     public GameState getGameState(int state) {
         if (state >= 0 && state < gameStates.size()) {

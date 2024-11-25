@@ -1,26 +1,36 @@
 package Interfaces;
 
 import Graficos.Background;
+import MainPackage.GamePanel;
+import MainPackage.GameState;
+import MainPackage.GameStateManager;
 import java.awt.*;
+import java.awt.event.KeyEvent;
 import java.io.InputStream;
 
-public class GameOverScreen {
+public class GameOverScreen extends GameState {
     private Background bg;
     private boolean exitSelected;
-    public GameOverScreen(String backgroundPath) {
-        bg = new Background(backgroundPath, 0);
+    private GameStateManager gsm;
+    public GameOverScreen(GameStateManager gsm) {
+        this.gsm = gsm;
+        bg = new Background("/Backgrounds/GameOver.png", 0);
         exitSelected = false;
     }
-    public void toggleExitOption() {
-        exitSelected = !exitSelected;
+    @Override
+    public void init() {
+        exitSelected = false;
     }
-    public boolean isExitSelected() {
-        return exitSelected;
+    @Override
+    public void update() {
+        // No necesita actualizaciones dinámicas.
     }
-    public void draw(Graphics2D g, int width, int height) {
+    @Override
+    public void draw(Graphics2D g) {
         bg.draw(g);
         g.setColor(new Color(0, 0, 0, 150));
-        g.fillRect(0, 0, width, height);
+        g.fillRect(0, 0, GamePanel.WIDTH, GamePanel.HEIGHT);
+
         Font customFont;
         try {
             InputStream is = getClass().getResourceAsStream("/fonts/PixeloidMono.ttf");
@@ -28,15 +38,27 @@ public class GameOverScreen {
         } catch (Exception e) {
             customFont = new Font("Arial", Font.BOLD, 40);
         }
+
         g.setFont(customFont.deriveFont(40f));
         g.setColor(Color.WHITE);
         String gameOverText = "Game Over";
         int textWidth = g.getFontMetrics().stringWidth(gameOverText);
-        g.drawString(gameOverText, (width - textWidth) / 2, height / 2 - 40);
-        String exitText = "Salir al Menu";
+        g.drawString(gameOverText, (GamePanel.WIDTH - textWidth) / 2, GamePanel.HEIGHT / 2 - 40);
+        String exitText = "Presiona Enter para salir al menú";
         g.setFont(customFont.deriveFont(25f));
         textWidth = g.getFontMetrics().stringWidth(exitText);
-        g.drawString(exitText, (width - textWidth) / 2, height / 2 + 40);
+        g.drawString(exitText, (GamePanel.WIDTH - textWidth) / 2, GamePanel.HEIGHT / 2 + 40);
+    }
+    @Override
+    public void keyPressed(int k) {
+        if (k == KeyEvent.VK_ENTER) {
+            gsm.setState(GameStateManager.MENULEVELS);
+        }
+    }
+    @Override
+    public void keyReleased(int k) {
+        // No es necesario manejar eventos de keyReleased.
     }
 }
+
 

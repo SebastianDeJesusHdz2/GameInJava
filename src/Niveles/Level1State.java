@@ -20,15 +20,11 @@ public class Level1State extends GameState {
     private ManejadorTeclas Manejadorteclas;
     private MenuPausa Menupausa;
     private int lives;
-    private GameOverScreen gameOverScreen;
-    private VictoryScreen victoryScreen;
     private boolean gameOver;
     private boolean victory;
     public Level1State(GameStateManager gsm) {
         this.gsm = gsm;
         this.lives = 3;
-        this.gameOverScreen = new GameOverScreen("/Backgrounds/GameOver.png");
-        this.victoryScreen = new VictoryScreen("/Backgrounds/Win.png");
         this.gameOver = false;
         this.victory = false;
         init();
@@ -70,17 +66,13 @@ public class Level1State extends GameState {
     }
     public void update() {
         if (gameOver) {
-            if (gameOverScreen.isExitSelected()) {
-                musicPlayer.stop();
-                gsm.setState(GameStateManager.MENULEVELS);
-            }
+            musicPlayer.stop();
+            gsm.setState(GameStateManager.GAMEOVER);
             return;
         }
         if (victory) {
-            if (victoryScreen.isExitSelected()) {
-                musicPlayer.stop();
-                gsm.setState(GameStateManager.MENULEVELS);
-            }
+            musicPlayer.stop();
+            gsm.setState(GameStateManager.VICTORY);
             return;
         }
         if (Menupausa.isPaused()) {
@@ -102,13 +94,11 @@ public class Level1State extends GameState {
         }
         int currentRow = player.gety() / tileMap.getTileSize();
         int currentCol = player.getx() / tileMap.getTileSize();
-        if (currentRow < 0 || currentRow >= tileMap.getNumRows() ||
-                currentCol < 0 || currentCol >= tileMap.getNumCols()) {
-            return;
-        }
-        if (tileMap.getRawValue(currentRow, currentCol) == 24) {
-            victory = true;
-            return;
+        if (currentRow >= 0 && currentRow < tileMap.getNumRows() && currentCol >= 0 && currentCol < tileMap.getNumCols()) {
+            if (tileMap.getRawValue(currentRow, currentCol) == 24) {
+                victory = true;
+                return;
+            }
         }
         tileMap.setPosition(
                 GamePanel.WIDTH / 4 - player.getx(),
@@ -132,14 +122,6 @@ public class Level1State extends GameState {
         }
     }
     public void draw(Graphics2D g) {
-        if (gameOver) {
-            gameOverScreen.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
-            return;
-        }
-        if (victory) {
-            victoryScreen.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
-            return;
-        }
         bg.draw(g);
         g.scale(2.00,2.00);
         tileMap.draw(g);
@@ -155,18 +137,7 @@ public class Level1State extends GameState {
         return Menupausa;
     }
     public void keyPressed(int k) {
-        if (gameOver) {
-            if (k == KeyEvent.VK_ENTER) {
-                gameOverScreen.toggleExitOption();
-            }
-            return;
-        }
-        if (victory) {
-            if (k == KeyEvent.VK_ENTER) {
-                victoryScreen.toggleExitOption();
-            }
-            return;
-        }
+        if (Menupausa.isPaused() || gameOver || victory) return;
         Manejadorteclas.keyPressed(k);
     }
     public void keyReleased(int k) {
