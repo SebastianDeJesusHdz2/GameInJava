@@ -6,15 +6,15 @@ import MainPackage.*;
 import Graficos.*;
 import Entidades.*;
 import Musica.MusicPlayer;
-import Musica.VolumeManager;
 import java.awt.*;
-import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 
 public class Level2State extends GameState {
     private TileMap tileMap;
     private BackgroundN bg;
     private Player player;
     private HUD hud;
+    private ArrayList<Slime> slimes;
     private MusicPlayer musicPlayer;
     private MenuPausa menuPausa;
     private ManejadorTeclas manejadorTeclas;
@@ -38,6 +38,23 @@ public class Level2State extends GameState {
         bg = new BackgroundN("/BackgroundN/N2.png", 1, 6000, 720, 1280, 720);
         player = new Player(tileMap);
         player.setPosition(100, 316);
+        slimes = new ArrayList<>();
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(0).setPosition(300, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(1).setPosition(1900, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(2).setPosition(2500, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(3).setPosition(2800, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png",3));
+        slimes.get(4).setPosition(3000, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png",3));
+        slimes.get(5).setPosition(3400, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png",3));
+        slimes.get(6).setPosition(3700, 316);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png",3));
+        slimes.get(7).setPosition(4300, 316);
         musicPlayer = new MusicPlayer("/Music/e.q.citymix2.wav");
         hud = new HUD(player);
         manejadorTeclas = new ManejadorTeclas(player, musicPlayer, gsm, menuPausa);
@@ -87,12 +104,30 @@ public class Level2State extends GameState {
                 GamePanel.HEIGHT / 4 - player.gety()
         );
         bg.setPosition(tileMap.getx(), tileMap.gety());
+        for (int i = 0; i < slimes.size(); i++) {
+            Slime s = slimes.get(i);
+            s.update(player);
+            if (s.isDead()) {
+                slimes.remove(i);
+                i--;
+                continue;
+            }
+            if (s.intersects(player) && !player.isPunching()) {
+                player.hit(s.getDamage());
+            }
+            if (player.intersects(s) && player.isPunching() && !s.isDead()) {
+                s.hit(player.getPunchDamage());
+            }
+        }
     }
     public void draw(Graphics2D g) {
         bg.draw(g);
         g.scale(2.00,2.00);
         tileMap.draw(g);
         player.draw(g);
+        for (Slime s : slimes) {
+            s.draw(g);
+        }
         hud.draw(g);
         g.scale(0.5,0.5);
         menuPausa.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);

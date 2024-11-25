@@ -127,9 +127,6 @@ public class Level1State extends GameState {
         g.scale(0.5,0.5);
         Menupausa.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
     }
-    public MenuPausa getPauseMenu() {
-        return Menupausa;
-    }
     public void keyPressed(int k) {
         Manejadorteclas.keyPressed(k);
     }
