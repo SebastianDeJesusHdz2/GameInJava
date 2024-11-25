@@ -19,7 +19,8 @@ public class Controles extends GameState {
             "Saltar: Tecla W",
             "Golpear: Tecla R",
             "Poner musica: Tecla M",
-            "Salir del nivel: Tecla ESC"
+            "Pausar nivel: Tecla ESC",
+            "Salir del nivel: Tecla Q"
     };
     private Color titleColor;
     private Font titleFont;

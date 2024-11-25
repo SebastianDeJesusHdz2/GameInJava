@@ -1,6 +1,7 @@
 package Niveles;
 
 import Fisica.TileMap;
+import Interfaces.MenuPausa;
 import MainPackage.*;
 import Graficos.*;
 import Entidades.*;
@@ -15,6 +16,8 @@ public class Level2State extends GameState {
     private Player player;
     private HUD hud;
     private MusicPlayer musicPlayer;
+    private MenuPausa menuPausa;
+    private ManejadorTeclas manejadorTeclas;
     private int lives;
     private boolean gameOver;
     private boolean victory;
@@ -23,6 +26,7 @@ public class Level2State extends GameState {
         this.lives = 3;
         this.gameOver = false;
         this.victory = false;
+        this.menuPausa = new MenuPausa();
         init();
     }
     public void init() {
@@ -36,8 +40,10 @@ public class Level2State extends GameState {
         player.setPosition(100, 316);
         musicPlayer = new MusicPlayer("/Music/e.q.citymix2.wav");
         hud = new HUD(player);
+        manejadorTeclas = new ManejadorTeclas(player, musicPlayer, gsm, menuPausa);
     }
     public void update() {
+        if (menuPausa.isPaused()) return;
         if (gameOver) {
             gsm.setState(GameStateManager.GAMEOVER);
             return;
@@ -89,27 +95,13 @@ public class Level2State extends GameState {
         player.draw(g);
         hud.draw(g);
         g.scale(0.5,0.5);
+        menuPausa.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
     }
     public void keyPressed(int k) {
-        if (gameOver || victory) return;
-        if (k == KeyEvent.VK_LEFT) player.setLeft(true);
-        if (k == KeyEvent.VK_RIGHT) player.setRight(true);
-        if (k == KeyEvent.VK_W) player.setJumping(true);
-        if (k == KeyEvent.VK_R) player.setPunching(true);
-        if (k == KeyEvent.VK_M) {
-            musicPlayer.playLoop();
-            VolumeManager.registerMusicPlayer(musicPlayer);
-        }
-        if (k == KeyEvent.VK_ESCAPE) {
-            musicPlayer.stop();
-            gsm.setState(GameStateManager.MENULEVELS);
-        }
+        manejadorTeclas.keyPressed(k);
     }
     public void keyReleased(int k) {
-        if (k == KeyEvent.VK_LEFT) player.setLeft(false);
-        if (k == KeyEvent.VK_RIGHT) player.setRight(false);
-        if (k == KeyEvent.VK_W) player.setJumping(false);
-        if (k == KeyEvent.VK_R) player.setPunching(false);
+        manejadorTeclas.keyReleased(k);
     }
 }
 

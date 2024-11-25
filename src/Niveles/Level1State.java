@@ -61,8 +61,8 @@ public class Level1State extends GameState {
         slimes.get(9).setPosition(4700, 316);
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         hud = new HUD(player);
-        Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm, this);
         Menupausa = new MenuPausa();
+        Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm, Menupausa);
     }
     public void update() {
         if (gameOver) {
@@ -75,13 +75,7 @@ public class Level1State extends GameState {
             gsm.setState(GameStateManager.VICTORY);
             return;
         }
-        if (Menupausa.isPaused()) {
-            if (Menupausa.isExitTriggered()) {
-                musicPlayer.stop();
-                gsm.setState(GameStateManager.MENULEVELS);
-            }
-            return;
-        }
+        if (Menupausa.isPaused()) return;
         player.update();
         if (player.isDead()) {
             lives--;
@@ -137,7 +131,6 @@ public class Level1State extends GameState {
         return Menupausa;
     }
     public void keyPressed(int k) {
-        if (Menupausa.isPaused() || gameOver || victory) return;
         Manejadorteclas.keyPressed(k);
     }
     public void keyReleased(int k) {
