@@ -21,6 +21,8 @@ public class Slime extends MapObject {
     private static final int JUMP = 2;
     private static final int DEATH = 3;
     private Physics physics;
+    private double initialX;
+    private double initialY;
     public Slime(TileMap tm, String spritePath, int damage) {
         super(tm);
         this.damage = Math.min(2, Math.max(1, damage));
@@ -143,6 +145,13 @@ public class Slime extends MapObject {
         } else {
             g.drawImage(animation.getImage(), (int) (x + xmap - width / 2 + width), (int) (y + ymap - height / 2), -width, height, null);
         }
+    }
+    public void setInitialPosition(double x, double y) {
+        this.initialX = x;
+        this.initialY = y;
+    }
+    public void resetToInitialPosition() {
+        setPosition(initialX, initialY);
     }
 }
 
