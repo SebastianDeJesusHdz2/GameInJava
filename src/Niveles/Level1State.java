@@ -66,11 +66,15 @@ public class Level1State extends GameState {
     }
     public void update() {
         if (gameOver) {
+            lives = 3;
+            gameOver = false;
             musicPlayer.stop();
             gsm.setState(GameStateManager.GAMEOVER);
             return;
         }
         if (victory) {
+            lives = 3;
+            victory = false;
             musicPlayer.stop();
             gsm.setState(GameStateManager.VICTORY);
             return;

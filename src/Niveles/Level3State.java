@@ -1,21 +1,32 @@
 package Niveles;
 
 import Fisica.TileMap;
+import Interfaces.MenuPausa;
 import MainPackage.*;
 import Graficos.*;
 import Entidades.*;
 import Musica.MusicPlayer;
-import Musica.VolumeManager;
 import java.awt.*;
-import java.awt.event.KeyEvent;
+import java.util.ArrayList;
 
 public class Level3State extends GameState {
     private TileMap tileMap;
     private BackgroundN bg;
     private Player player;
+    private HUD hud;
+    private ArrayList<Slime> slimes;
     private MusicPlayer musicPlayer;
+    private MenuPausa menuPausa;
+    private ManejadorTeclas manejadorTeclas;
+    private int lives;
+    private boolean gameOver;
+    private boolean victory;
     public Level3State(GameStateManager gsm) {
         this.gsm = gsm;
+        this.lives = 3;
+        this.gameOver = false;
+        this.victory = false;
+        this.menuPausa = new MenuPausa();
         init();
     }
     public void init() {
@@ -27,42 +38,111 @@ public class Level3State extends GameState {
         bg = new BackgroundN("/BackgroundN/N3.png", 1, 6000, 720, 1280, 720);
         player = new Player(tileMap);
         player.setPosition(100, 316);
+        slimes = new ArrayList<>();
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(0).setPosition(370, 116);
+        for (Slime s : slimes) {
+            s.setInitialPosition(s.getx(), s.gety());
+        }
         musicPlayer = new MusicPlayer("/Music/e.q.citymix3.wav");
+        hud = new HUD(player);
+        manejadorTeclas = new ManejadorTeclas(player, musicPlayer, gsm, menuPausa);
     }
     public void update() {
+        if (menuPausa.isPaused()) return;
+        if (gameOver) {
+            lives = 3;
+            gameOver = false;
+            musicPlayer.stop();
+            gsm.setState(GameStateManager.GAMEOVER);
+            return;
+        }
+        if (victory) {
+            lives = 3;
+            victory = false;
+            musicPlayer.stop();
+            gsm.setState(GameStateManager.VICTORY);
+            return;
+        }
         player.update();
+        if (player.isDead()) {
+            lives--;
+            if (lives > 0) {
+                init();
+            } else {
+                gameOver = true;
+            }
+            return;
+        }
+        int currentRow = player.gety() / tileMap.getTileSize();
+        int currentCol = player.getx() / tileMap.getTileSize();
+        if (currentRow >= 0 && currentRow < tileMap.getNumRows() &&
+                currentCol >= 0 && currentCol < tileMap.getNumCols()) {
+            int tileValue = tileMap.getRawValue(currentRow, currentCol);
+            if (tileValue == 23) {
+                player.hit(5);
+                lives--;
+                if (lives > 0) {
+                    init();
+                } else {
+                    gameOver = true;
+                }
+                return;
+            }
+            if (tileValue == 24) {
+                victory = true;
+                return;
+            }
+        }
         tileMap.setPosition(
                 GamePanel.WIDTH / 4 - player.getx(),
                 GamePanel.HEIGHT / 4 - player.gety()
         );
         bg.setPosition(tileMap.getx(), tileMap.gety());
+        for (int i = 0; i < slimes.size(); i++) {
+            Slime s = slimes.get(i);
+            s.update(player);
+            if (s.isDead()) {
+                slimes.remove(i);
+                i--;
+                continue;
+            }
+            int slimeRow = s.gety() / tileMap.getTileSize();
+            int slimeCol = s.getx() / tileMap.getTileSize();
+            if (slimeRow >= 0 && slimeRow < tileMap.getNumRows() &&
+                    slimeCol >= 0 && slimeCol < tileMap.getNumCols()) {
+                int tileValue = tileMap.getRawValue(slimeRow, slimeCol);
+                if (tileValue == 23) {
+                    s.resetToInitialPosition();
+                    continue;
+                }
+            }
+            if (s.intersects(player) && !player.isPunching()) {
+                player.hit(s.getDamage());
+            }
+            if (player.intersects(s) && player.isPunching() && !s.isDead()) {
+                s.hit(player.getPunchDamage());
+            }
+        }
     }
     public void draw(Graphics2D g) {
         bg.draw(g);
-        g.scale(2.00,2.00);
+        g.scale(2.00, 2.00);
         tileMap.draw(g);
         player.draw(g);
-        g.scale(0.5,0.5);
+        for (Slime s : slimes) {
+            s.draw(g);
+        }
+        hud.draw(g);
+        g.scale(0.5, 0.5);
+        menuPausa.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
     }
     public void keyPressed(int k) {
-        if (k == KeyEvent.VK_LEFT) player.setLeft(true);
-        if (k == KeyEvent.VK_RIGHT) player.setRight(true);
-        if (k == KeyEvent.VK_W) player.setJumping(true);
-        if (k == KeyEvent.VK_R) player.setPunching(true);
-        if (k == KeyEvent.VK_M) {
-            musicPlayer.playLoop();
-            VolumeManager.registerMusicPlayer(musicPlayer);
-        }
-        if (k == KeyEvent.VK_ESCAPE) {
-            musicPlayer.stop();
-            gsm.setState(GameStateManager.MENULEVELS);
-        }
+        manejadorTeclas.keyPressed(k);
     }
     public void keyReleased(int k) {
-        if (k == KeyEvent.VK_LEFT) player.setLeft(false);
-        if (k == KeyEvent.VK_RIGHT) player.setRight(false);
-        if (k == KeyEvent.VK_W) player.setJumping(false);
-        if (k == KeyEvent.VK_R) player.setPunching(false);
+        manejadorTeclas.keyReleased(k);
     }
 }
+
 

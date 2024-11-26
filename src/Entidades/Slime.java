@@ -25,7 +25,7 @@ public class Slime extends MapObject {
     private double initialY;
     public Slime(TileMap tm, String spritePath, int damage) {
         super(tm);
-        this.damage = Math.min(2, Math.max(1, damage));
+        this.damage = damage;
         this.dead = false;
         width = 30;
         height = 30;
