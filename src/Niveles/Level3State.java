@@ -15,6 +15,7 @@ public class Level3State extends GameState {
     private Player player;
     private HUD hud;
     private ArrayList<Slime> slimes;
+    private Jefe jefe;
     private MusicPlayer musicPlayer;
     private MenuPausa menuPausa;
     private ManejadorTeclas manejadorTeclas;
@@ -38,6 +39,8 @@ public class Level3State extends GameState {
         bg = new BackgroundN("/BackgroundN/N3.png", 1, 6000, 720, 1280, 720);
         player = new Player(tileMap);
         player.setPosition(100, 316);
+        jefe = new Jefe(tileMap,"/Entidades/Jefe.png", 2.5F);
+        jefe.setPosition(80,50);
         slimes = new ArrayList<>();
         slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
         slimes.get(0).setPosition(370, 116);
@@ -64,6 +67,7 @@ public class Level3State extends GameState {
             gsm.setState(GameStateManager.VICTORY);
             return;
         }
+        jefe.update();
         player.update();
         if (player.isDead()) {
             lives--;
@@ -130,6 +134,7 @@ public class Level3State extends GameState {
         g.scale(2.00, 2.00);
         tileMap.draw(g);
         player.draw(g);
+        jefe.draw(g);
         for (Slime s : slimes) {
             s.draw(g);
         }
