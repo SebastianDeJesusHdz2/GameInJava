@@ -68,6 +68,21 @@ public class Level3State extends GameState {
             return;
         }
         jefe.update();
+        int jefeRow = jefe.gety() / tileMap.getTileSize();
+        int jefeCol = jefe.getx() / tileMap.getTileSize();
+        if (jefeRow >= 0 && jefeRow < tileMap.getNumRows() &&
+                jefeCol >= 0 && jefeCol < tileMap.getNumCols()) {
+            int jefeTileValue = tileMap.getRawValue(jefeRow, jefeCol);
+            if (jefeTileValue == 24) {
+                lives--;
+                if (lives > 0) {
+                    init();
+                } else {
+                    gameOver = true;
+                }
+                return;
+            }
+        }
         player.update();
         if (player.isDead()) {
             lives--;
