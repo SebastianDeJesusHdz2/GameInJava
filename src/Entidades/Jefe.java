@@ -56,7 +56,6 @@ public class Jefe extends MapObject {
             animation.setFrames(walkSprites);
             animation.setDelay(100);
         }
-
         animation.update();
     }
     public void draw(Graphics2D g) {

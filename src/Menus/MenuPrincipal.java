@@ -27,7 +27,7 @@ public class MenuPrincipal extends GameState {
         try {
             bg = new Background("/Backgrounds/menu.gif", 1);
             bg.setPosition(1280, 720);
-            bg.setVector(-0.5, 0);
+            bg.setVector(0, 0);
             titleColor = new Color(255, 255, 255);
             InputStream is = getClass().getResourceAsStream("/fonts/CyberpunkCraftpixPixel.otf");
             Font customFont = Font.createFont(Font.TRUETYPE_FONT, is);

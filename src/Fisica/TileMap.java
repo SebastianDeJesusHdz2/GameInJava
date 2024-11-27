@@ -35,7 +35,7 @@ public class TileMap {
     }
     public int getRawValue(int row, int col) {
         if (row < 0 || row >= map.length || col < 0 || col >= map[0].length) {
-            return -1; // Valor fuera de los límites
+            return -1;
         }
         return map[row][col];
     }

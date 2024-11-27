@@ -4,7 +4,6 @@ import Entidades.Player;
 import Interfaces.MenuPausa;
 import Musica.MusicPlayer;
 import Musica.VolumeManager;
-
 import java.awt.event.KeyEvent;
 
 public class ManejadorTeclas {

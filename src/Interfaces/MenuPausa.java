@@ -6,27 +6,19 @@ import java.io.InputStream;
 
 public class MenuPausa {
     private boolean paused;
-
     public MenuPausa() {
         paused = false;
     }
-
     public boolean isPaused() {
         return paused;
     }
-
     public void togglePause() {
         paused = !paused;
     }
-
     public void draw(Graphics2D g, int width, int height) {
         if (!paused) return;
-
-        // Dibujar fondo semitransparente
         g.setColor(new Color(0, 0, 0, 150));
         g.fillRect(0, 0, width, height);
-
-        // Configurar fuente personalizada o predeterminada
         Font customFont;
         try {
             InputStream is = getClass().getResourceAsStream("/fonts/CyberpunkCraftpixPixel.otf");
@@ -34,8 +26,6 @@ public class MenuPausa {
         } catch (FontFormatException | IOException e) {
             customFont = new Font("Arial", Font.BOLD, 40);
         }
-
-        // Dibujar texto "Pausado"
         g.setColor(Color.WHITE);
         g.setFont(customFont.deriveFont(40f));
         String pausedText = "Pausado";

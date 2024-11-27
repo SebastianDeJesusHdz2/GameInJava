@@ -7,7 +7,6 @@ import Graficos.*;
 import Entidades.*;
 import Musica.MusicPlayer;
 import java.awt.*;
-import java.awt.event.KeyEvent;
 import java.util.ArrayList;
 
 public class Level1State extends GameState {
@@ -97,6 +96,7 @@ public class Level1State extends GameState {
         if (player.isDead()) {
             lives--;
             if (lives > 0) {
+                musicPlayer.stop();
                 init();
             } else {
                 gameOver = true;
@@ -111,6 +111,7 @@ public class Level1State extends GameState {
                 player.hit(5);
                 lives--;
                 if (lives > 0) {
+                    musicPlayer.stop();
                     init();
                 } else {
                     gameOver = true;

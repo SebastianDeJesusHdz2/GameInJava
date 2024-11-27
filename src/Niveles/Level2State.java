@@ -96,6 +96,7 @@ public class Level2State extends GameState {
         if (player.isDead()) {
             lives--;
             if (lives > 0) {
+                musicPlayer.stop();
                 init();
             } else {
                 gameOver = true;
@@ -111,6 +112,7 @@ public class Level2State extends GameState {
                 player.hit(5);
                 lives--;
                 if (lives > 0) {
+                    musicPlayer.stop();
                     init();
                 } else {
                     gameOver = true;

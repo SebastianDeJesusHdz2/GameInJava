@@ -131,7 +131,6 @@ public class Player extends MapObject {
     public void update() {
         getNextPosition();
         checkTileMapCollision();
-
         if (dy >= 0 && !falling) {
             onGround = true;
             dy = 0;

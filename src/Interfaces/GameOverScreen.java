@@ -17,20 +17,14 @@ public class GameOverScreen extends GameState {
         bg = new Background("/Backgrounds/GameOver.png", 0);
         exitSelected = false;
     }
-    @Override
     public void init() {
         exitSelected = false;
     }
-    @Override
-    public void update() {
-        // No necesita actualizaciones dinámicas.
-    }
-    @Override
+    public void update() {}
     public void draw(Graphics2D g) {
         bg.draw(g);
         g.setColor(new Color(0, 0, 0, 150));
         g.fillRect(0, 0, GamePanel.WIDTH, GamePanel.HEIGHT);
-
         Font customFont;
         try {
             InputStream is = getClass().getResourceAsStream("/fonts/PixeloidMono.ttf");
@@ -38,7 +32,6 @@ public class GameOverScreen extends GameState {
         } catch (Exception e) {
             customFont = new Font("Arial", Font.BOLD, 40);
         }
-
         g.setFont(customFont.deriveFont(40f));
         g.setColor(Color.WHITE);
         String gameOverText = "Game Over";
@@ -49,16 +42,12 @@ public class GameOverScreen extends GameState {
         textWidth = g.getFontMetrics().stringWidth(exitText);
         g.drawString(exitText, (GamePanel.WIDTH - textWidth) / 2, GamePanel.HEIGHT / 2 + 40);
     }
-    @Override
     public void keyPressed(int k) {
         if (k == KeyEvent.VK_ENTER) {
             gsm.setState(GameStateManager.MENULEVELS);
         }
     }
-    @Override
-    public void keyReleased(int k) {
-        // No es necesario manejar eventos de keyReleased.
-    }
+    public void keyReleased(int k) {}
 }
 
 

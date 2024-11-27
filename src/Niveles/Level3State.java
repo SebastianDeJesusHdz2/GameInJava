@@ -44,6 +44,28 @@ public class Level3State extends GameState {
         slimes = new ArrayList<>();
         slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
         slimes.get(0).setPosition(370, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(1).setPosition(770, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(2).setPosition(1120, 88);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(3).setPosition(1500, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(4).setPosition(1980, 106);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(5).setPosition(2180, 106);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(6).setPosition(2500, 106);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(7).setPosition(3420, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(8).setPosition(3600, 216);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(9).setPosition(4100, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(10).setPosition(4500, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
+        slimes.get(11).setPosition(5000, 116);
         for (Slime s : slimes) {
             s.setInitialPosition(s.getx(), s.gety());
         }
@@ -76,6 +98,7 @@ public class Level3State extends GameState {
             if (jefeTileValue == 24) {
                 lives--;
                 if (lives > 0) {
+                    musicPlayer.stop();
                     init();
                 } else {
                     gameOver = true;
@@ -87,6 +110,7 @@ public class Level3State extends GameState {
         if (player.isDead()) {
             lives--;
             if (lives > 0) {
+                musicPlayer.stop();
                 init();
             } else {
                 gameOver = true;
@@ -102,6 +126,7 @@ public class Level3State extends GameState {
                 player.hit(5);
                 lives--;
                 if (lives > 0) {
+                    musicPlayer.stop();
                     init();
                 } else {
                     gameOver = true;
