@@ -40,25 +40,38 @@ public class Level1State extends GameState {
         player.setPosition(100, 316);
         slimes = new ArrayList<>();
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
-        slimes.get(0).setPosition(400, 316);
+        slimes.get(0).setPosition(300, 116);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
-        slimes.get(1).setPosition(700, 316);
+        slimes.get(1).setPosition(600, 116);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
-        slimes.get(2).setPosition(1000, 316);
+        slimes.get(2).setPosition(820, 116);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
-        slimes.get(3).setPosition(1700, 316);
+        slimes.get(3).setPosition(1200, 116);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
-        slimes.get(4).setPosition(2600, 316);
+        slimes.get(4).setPosition(1400, 116);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
-        slimes.get(5).setPosition(3000, 316);
+        slimes.get(5).setPosition(1600, 116);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeBlue.png",1));
-        slimes.get(6).setPosition(3400, 316);
+        slimes.get(6).setPosition(2000, 86);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
-        slimes.get(7).setPosition(3900, 316);
+        slimes.get(7).setPosition(2700, 156);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
-        slimes.get(8).setPosition(4400, 316);
+        slimes.get(8).setPosition(3010, 116);
         slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
-        slimes.get(9).setPosition(4700, 316);
+        slimes.get(9).setPosition(3300, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(10).setPosition(3600, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(11).setPosition(4000, 86);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(12).setPosition(4260, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeGreen.png",2));
+        slimes.get(13).setPosition(4400, 116);
+        slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png",3));
+        slimes.get(14).setPosition(5020, 66);
+        for (Slime s : slimes) {
+            s.setInitialPosition(s.getx(), s.gety());
+        }
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         hud = new HUD(player);
         Menupausa = new MenuPausa();
@@ -93,7 +106,18 @@ public class Level1State extends GameState {
         int currentRow = player.gety() / tileMap.getTileSize();
         int currentCol = player.getx() / tileMap.getTileSize();
         if (currentRow >= 0 && currentRow < tileMap.getNumRows() && currentCol >= 0 && currentCol < tileMap.getNumCols()) {
-            if (tileMap.getRawValue(currentRow, currentCol) == 24) {
+            int tileValue = tileMap.getRawValue(currentRow, currentCol);
+            if (tileValue == 23) {
+                player.hit(5);
+                lives--;
+                if (lives > 0) {
+                    init();
+                } else {
+                    gameOver = true;
+                }
+                return;
+            }
+            if (tileValue == 24) {
                 victory = true;
                 return;
             }
@@ -110,6 +134,16 @@ public class Level1State extends GameState {
                 slimes.remove(i);
                 i--;
                 continue;
+            }
+            int slimeRow = s.gety() / tileMap.getTileSize();
+            int slimeCol = s.getx() / tileMap.getTileSize();
+            if (slimeRow >= 0 && slimeRow < tileMap.getNumRows() &&
+                    slimeCol >= 0 && slimeCol < tileMap.getNumCols()) {
+                int tileValue = tileMap.getRawValue(slimeRow, slimeCol);
+                if (tileValue == 23) {
+                    s.resetToInitialPosition();
+                    continue;
+                }
             }
             if (s.intersects(player) && !player.isPunching()) {
                 player.hit(s.getDamage());

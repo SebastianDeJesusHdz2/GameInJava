@@ -39,7 +39,7 @@ public class Level3State extends GameState {
         bg = new BackgroundN("/BackgroundN/N3.png", 1, 6000, 720, 1280, 720);
         player = new Player(tileMap);
         player.setPosition(100, 316);
-        jefe = new Jefe(tileMap,"/Entidades/Jefe.png", 2.5F);
+        jefe = new Jefe(tileMap,"/Entidades/Jefe.png", 1.1F);
         jefe.setPosition(80,50);
         slimes = new ArrayList<>();
         slimes.add(new Slime(tileMap, "/Entidades/SlimeRed.png", 3));
