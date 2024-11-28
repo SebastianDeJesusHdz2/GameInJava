@@ -88,7 +88,7 @@ public class Level1State extends GameState {
             lives = 3;
             victory = false;
             musicPlayer.stop();
-            gsm.setState(GameStateManager.VICTORY);
+            gsm.setState(GameStateManager.LEVEL2STATE);
             return;
         }
         if (Menupausa.isPaused()) return;

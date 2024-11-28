@@ -89,7 +89,7 @@ public class Level2State extends GameState {
             lives = 3;
             victory = false;
             musicPlayer.stop();
-            gsm.setState(GameStateManager.VICTORY);
+            gsm.setState(GameStateManager.LEVEL3STATE);
             return;
         }
         player.update();
