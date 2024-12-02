@@ -22,13 +22,19 @@ public class Level1State extends GameState {
     private boolean gameOver;
     private boolean victory;
     public Level1State(GameStateManager gsm) {
+        try {
         this.gsm = gsm;
         this.lives = 3;
         this.gameOver = false;
         this.victory = false;
+        this.Menupausa = new MenuPausa();
         init();
+        } catch (Exception e) {
+            System.err.println("Error al inicializar el nivel 1: " + e.getMessage());
+        }
     }
     public void init() {
+        try {
         tileMap = new TileMap(30);
         tileMap.loadTiles("/Tileset/escenarioN1.png");
         tileMap.loadMap("/Niveles/level1-1.map");
@@ -73,10 +79,13 @@ public class Level1State extends GameState {
         }
         musicPlayer = new MusicPlayer("/Music/e.q._city.wav");
         hud = new HUD(player);
-        Menupausa = new MenuPausa();
         Manejadorteclas = new ManejadorTeclas(player, musicPlayer, gsm, Menupausa);
+        } catch (Exception e) {
+            System.err.println("Error al cargar recursos o inicializar objetos en el nivel 1: " + e.getMessage());
+        }
     }
     public void update() {
+        try {
         if (gameOver) {
             lives = 3;
             gameOver = false;
@@ -153,24 +162,39 @@ public class Level1State extends GameState {
                 s.hit(player.getPunchDamage());
             }
         }
+        } catch (Exception e) {
+            System.err.println("Error al actualizar el nivel 1: " + e.getMessage());
+        }
     }
     public void draw(Graphics2D g) {
-        bg.draw(g);
-        g.scale(2.00,2.00);
-        tileMap.draw(g);
-        player.draw(g);
-        for (Slime s : slimes) {
-            s.draw(g);
+        try {
+            bg.draw(g);
+            g.scale(2.00, 2.00);
+            tileMap.draw(g);
+            player.draw(g);
+            for (Slime s : slimes) {
+                s.draw(g);
+            }
+            hud.draw(g);
+            g.scale(0.5, 0.5);
+            Menupausa.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
+        } catch (Exception e) {
+            System.err.println("Error al dibujar el nivel 1: " + e.getMessage());
         }
-        hud.draw(g);
-        g.scale(0.5,0.5);
-        Menupausa.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
     }
     public void keyPressed(int k) {
+        try {
         Manejadorteclas.keyPressed(k);
+        } catch (Exception e) {
+            System.err.println("Error al procesar la pulsación de tecla del nivel 1: " + e.getMessage());
+        }
     }
     public void keyReleased(int k) {
+        try {
         Manejadorteclas.keyReleased(k);
+        } catch (Exception e) {
+            System.err.println("Error al procesar la liberación de tecla del nivel 1: " + e.getMessage());
+        }
     }
 }
 

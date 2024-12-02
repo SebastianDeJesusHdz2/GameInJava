@@ -22,14 +22,19 @@ public class Level2State extends GameState {
     private boolean gameOver;
     private boolean victory;
     public Level2State(GameStateManager gsm) {
+        try {
         this.gsm = gsm;
         this.lives = 3;
         this.gameOver = false;
         this.victory = false;
         this.menuPausa = new MenuPausa();
         init();
+        } catch (Exception e) {
+            System.err.println("Error al inicializar el nivel 2: " + e.getMessage());
+        }
     }
     public void init() {
+        try {
         tileMap = new TileMap(30);
         tileMap.loadTiles("/Tileset/escenarioN2.png");
         tileMap.loadMap("/Niveles/level2-1.map");
@@ -75,8 +80,12 @@ public class Level2State extends GameState {
         musicPlayer = new MusicPlayer("/Music/e.q.citymix2.wav");
         hud = new HUD(player);
         manejadorTeclas = new ManejadorTeclas(player, musicPlayer, gsm, menuPausa);
+        } catch (Exception e) {
+            System.err.println("Error al cargar recursos o inicializar objetos en el nivel 2: " + e.getMessage());
+        }
     }
     public void update() {
+        try {
         if (menuPausa.isPaused()) return;
         if (gameOver) {
             lives = 3;
@@ -154,8 +163,12 @@ public class Level2State extends GameState {
                 s.hit(player.getPunchDamage());
             }
         }
+        } catch (Exception e) {
+            System.err.println("Error al actualizar el nivel 2: " + e.getMessage());
+        }
     }
     public void draw(Graphics2D g) {
+        try {
         bg.draw(g);
         g.scale(2.00,2.00);
         tileMap.draw(g);
@@ -166,12 +179,23 @@ public class Level2State extends GameState {
         hud.draw(g);
         g.scale(0.5,0.5);
         menuPausa.draw(g, GamePanel.WIDTH, GamePanel.HEIGHT);
+        } catch (Exception e) {
+            System.err.println("Error al dibujar el nivel 2: " + e.getMessage());
+        }
     }
     public void keyPressed(int k) {
+        try {
         manejadorTeclas.keyPressed(k);
+        } catch (Exception e) {
+            System.err.println("Error al procesar la pulsación de tecla del nivel 2: " + e.getMessage());
+        }
     }
     public void keyReleased(int k) {
+        try {
         manejadorTeclas.keyReleased(k);
+        } catch (Exception e) {
+            System.err.println("Error al procesar la liberación de tecla del nivel 2: " + e.getMessage());
+        }
     }
 }
 

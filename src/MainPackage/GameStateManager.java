@@ -25,37 +25,76 @@ public class GameStateManager {
     public static final int VICTORY = 8;
     public GameStateManager() {
         gameStates = new ArrayList<GameState>();
-        currentState = MENUSTATE;
-        gameStates.add(new MenuPrincipal(this));
-        gameStates.add(new MenuNiveles(this));
-        gameStates.add(new MenuOpciones(this));
-        gameStates.add(new Controles(this));
-        gameStates.add(new Level1State(this));
-        gameStates.add(new Level2State(this));
-        gameStates.add(new Level3State(this));
-        gameStates.add(new GameOverScreen(this));
-        gameStates.add(new VictoryScreen(this));
+        try {
+            currentState = MENUSTATE;
+            gameStates.add(new MenuPrincipal(this));
+            gameStates.add(new MenuNiveles(this));
+            gameStates.add(new MenuOpciones(this));
+            gameStates.add(new Controles(this));
+            gameStates.add(new Level1State(this));
+            gameStates.add(new Level2State(this));
+            gameStates.add(new Level3State(this));
+            gameStates.add(new GameOverScreen(this));
+            gameStates.add(new VictoryScreen(this));
+        } catch (Exception e) {
+            System.err.println("Error inicializacion de estados: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
     public GameState getGameState(int state) {
-        if (state >= 0 && state < gameStates.size()) {
-            return gameStates.get(state);
+        try {
+            if (state >= 0 && state < gameStates.size()) {
+                return gameStates.get(state);
+            }
+        } catch (Exception e) {
+            System.err.println("Error al obtener el estado del juego " + state + ": " + e.getMessage());
+            e.printStackTrace();
         }
         return null;
     }
     public void setState(int state) {
-        currentState = state;
-        gameStates.get(currentState).init();
+        try {
+            if (state >= 0 && state < gameStates.size()) {
+                currentState = state;
+                gameStates.get(currentState).init();
+            } else {
+                throw new IllegalArgumentException("Estado invalido: " + state);
+            }
+        } catch (Exception e) {
+            System.err.println("Error al cambiar el estado" + state + ": " + e.getMessage());
+            e.printStackTrace();
+        }
     }
     public void update() {
-        gameStates.get(currentState).update();
+        try {
+            gameStates.get(currentState).update();
+        } catch (Exception e) {
+            System.err.println("Error al actualizar el estado" + currentState + ": " + e.getMessage());
+            e.printStackTrace();
+        }
     }
     public void draw(java.awt.Graphics2D g) {
-        gameStates.get(currentState).draw(g);
+        try {
+            gameStates.get(currentState).draw(g);
+        } catch (Exception e) {
+            System.err.println("Error de dibujado" + currentState + ": " + e.getMessage());
+            e.printStackTrace();
+        }
     }
     public void keyPressed(int k) {
-        gameStates.get(currentState).keyPressed(k);
+        try {
+            gameStates.get(currentState).keyPressed(k);
+        } catch (Exception e) {
+            System.err.println("Error al presionar la tecla " + currentState + ": " + e.getMessage());
+            e.printStackTrace();
+        }
     }
     public void keyReleased(int k) {
-        gameStates.get(currentState).keyReleased(k);
+        try {
+            gameStates.get(currentState).keyReleased(k);
+        } catch (Exception e) {
+            System.err.println("Error al procesar la liberacion de la tecla" + currentState + ": " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
