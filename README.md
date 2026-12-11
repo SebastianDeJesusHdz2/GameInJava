@@ -6,6 +6,16 @@ Juego de plataformas en Java realizado como **actividad académica para la mater
 
 Descarga [HikariRebellion.exe](https://media.githubusercontent.com/media/SebastianDeJesusHdz2/GameInJava/master/dist/HikariRebellion.exe) y ábrelo en Windows de 64 bits. El ejecutable incluye Java, música, imágenes y mapas. La primera ventana aparece después de que el programa prepare sus archivos temporales.
 
+## Jugar en Linux
+
+Descarga [HikariRebellion-linux-x86_64.run](https://media.githubusercontent.com/media/SebastianDeJesusHdz2/GameInJava/master/dist/HikariRebellion-linux-x86_64.run). Abre una terminal en la carpeta de descarga y ejecuta:
+
+```sh
+sh ./HikariRebellion-linux-x86_64.run
+```
+
+El archivo incluye Java y elige el runtime para glibc o musl. Está preparado para distribuciones de escritorio **x86_64** con X11 o XWayland y sus bibliotecas gráficas habituales. Necesita un directorio temporal que permita ejecutar programas. Si tu `/tmp` está montado con `noexec`, ejecuta el archivo con `TMPDIR` apuntando a otro directorio que permita ejecución.
+
 | Acción | Teclas |
 |---|---|
 | Seleccionar en el menú | ↑ / ↓ y Enter |
@@ -32,4 +42,10 @@ Para generar el ejecutable portable en Windows, desde PowerShell ejecuta:
 
 ```powershell
 ./packaging/Build-Windows.ps1 -JdkPath 'C:/ruta/al/jdk-21'
+```
+
+Para generar el ejecutable de Linux desde Windows o Linux, usa Python 3.10 o superior, JDK 21 y los dos JRE de escritorio indicados en [Licencias/OpenJDK.md](Licencias/OpenJDK.md):
+
+```sh
+python packaging/Build-Linux.py --jdk /ruta/jdk-21 --glibc temurin-linux-x64.tar.gz --musl liberica-musl-x64.tar.gz
 ```

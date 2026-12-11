@@ -20,6 +20,7 @@ bin/
 /nbbuild/
 /dist/*
 !/dist/HikariRebellion.exe
+!/dist/HikariRebellion-linux-x86_64.run
 /nbdist/
 /.nb-gradle/
 
