@@ -25,7 +25,7 @@ public class MenuOpciones extends GameState {
     public MenuOpciones(GameStateManager gsm) {
         this.gsm = gsm;
         try {
-            bg = new Background("/Backgrounds/menuopciones.gif", 1);
+            bg = new Background("/Backgrounds/MenuOpciones.gif", 1);
             bg.setPosition(1280, 720);
             bg.setVector(0, 0);
             titleColor = new Color(0, 0, 0, 255);
@@ -43,7 +43,6 @@ public class MenuOpciones extends GameState {
     public void init() {
         musicPlayer = new MusicPlayer("/Music/e.q.citymix3.wav");
         musicPlayer.playLoop();
-        VolumeManager.registerMusicPlayer(musicPlayer);
     }
     @Override
     public void update() {
@@ -80,12 +79,8 @@ public class MenuOpciones extends GameState {
                 gsm.setState(GameStateManager.CONTROLES);
                 break;
             case 2:
-                gsm.setState(GameStateManager.MENUSTATE);
-                GameState menuPrincipal = gsm.getGameState(GameStateManager.MENUSTATE);
-                if (menuPrincipal instanceof MenuPrincipal) {
-                    ((MenuPrincipal) menuPrincipal).onReturnToMenuPrincipal();
-                }
                 musicPlayer.stop();
+                gsm.setState(GameStateManager.MENUSTATE);
                 break;
         }
     }

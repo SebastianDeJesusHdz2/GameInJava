@@ -1,24 +1,21 @@
 package Musica;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class VolumeManager {
-    private static float volume = 0.5f;
-    private static List<MusicPlayer> musicPlayers = new ArrayList<>();
+    private static float volume = 0.4f;
+    private static MusicPlayer activePlayer;
+
     public static void setVolume(float newVolume) {
         volume = newVolume;
-        for (MusicPlayer mp : musicPlayers) {
-            mp.setVolume(volume);
-        }
+        if (activePlayer != null) activePlayer.setVolume(volume);
     }
-    public static void registerMusicPlayer(MusicPlayer mp) {
-        musicPlayers.add(mp);
-        mp.setVolume(volume);
+
+    static void registerMusicPlayer(MusicPlayer player) {
+        if (activePlayer != null && activePlayer != player) activePlayer.stop();
+        activePlayer = player;
+        activePlayer.setVolume(volume);
     }
-    public static float getVolume() {
-        return volume;
+
+    static void unregisterMusicPlayer(MusicPlayer player) {
+        if (activePlayer == player) activePlayer = null;
     }
 }
-
-

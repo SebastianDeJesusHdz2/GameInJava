@@ -1,84 +1,83 @@
 package MainPackage;
 
-import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.awt.event.*;
 import javax.swing.JPanel;
+import javax.swing.Timer;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.event.FocusAdapter;
+import java.awt.event.FocusEvent;
+import java.awt.event.KeyAdapter;
+import java.awt.event.KeyEvent;
+import java.util.HashSet;
+import java.util.Set;
 
-public class GamePanel extends JPanel implements Runnable, KeyListener{
+public class GamePanel extends JPanel {
     public static final int WIDTH = 1280;
     public static final int HEIGHT = 720;
-    public static final int SCALE = 1;
-    private Thread thread;
-    private boolean running;
-    private int FPS = 60;
-    private long targetTime = 1000 / FPS;
-    private BufferedImage image;
-    private Graphics2D g;
-    private GameStateManager gsm;
+
+    private final GameStateManager states = new GameStateManager();
+    private final Set<Integer> heldKeys = new HashSet<>();
+    private final Timer clock = new Timer(1000 / 60, event -> {
+        states.update();
+        repaint();
+    });
+
     public GamePanel() {
-        super();
-        setPreferredSize(new Dimension(WIDTH * SCALE, HEIGHT * SCALE));
+        setPreferredSize(new Dimension(WIDTH, HEIGHT));
+        setBackground(Color.BLACK);
         setFocusable(true);
-        requestFocus();
-    }
-    public void addNotify() {
-        super.addNotify();
-        if(thread == null) {
-            thread = new Thread(this);
-            addKeyListener(this);
-            thread.start();
-        }
-    }
-    private void init() {
-        image = new BufferedImage(
-                WIDTH, HEIGHT,
-                BufferedImage.TYPE_INT_RGB
-        );
-        g = (Graphics2D) image.getGraphics();
-        running = true;
-        gsm = new GameStateManager();
-    }
-    public void run() {
-        init();
-        long start;
-        long elapsed;
-        long wait;
-        while(running) {
-            start = System.nanoTime();
-            update();
-            draw();
-            drawToScreen();
-            elapsed = System.nanoTime() - start;
-            wait = targetTime - elapsed / 1000000;
-            if(wait < 0) wait = 5;
-            try {
-                Thread.sleep(wait);
+        setFocusTraversalKeysEnabled(false);
+        addKeyListener(new KeyAdapter() {
+            @Override
+            public void keyPressed(KeyEvent event) {
+                int key = event.getKeyCode();
+                if (heldKeys.add(key)) states.keyPressed(key);
             }
-            catch(Exception e) {
-                e.printStackTrace();
+
+            @Override
+            public void keyReleased(KeyEvent event) {
+                int key = event.getKeyCode();
+                if (heldKeys.remove(key)) states.keyReleased(key);
             }
-        }
-    }
-    private void update() {
-        gsm.update();
-    }
-    private void draw() {
-        gsm.draw(g);
-    }
-    private void drawToScreen() {
-        Graphics g2 = getGraphics();
-        g2.drawImage(image, 0, 0,
-                WIDTH * SCALE, HEIGHT * SCALE,
-                null);
-        g2.dispose();
-    }
-    public void keyTyped(KeyEvent key) {}
-    public void keyPressed(KeyEvent key) {
-        gsm.keyPressed(key.getKeyCode());
-    }
-    public void keyReleased(KeyEvent key) {
-        gsm.keyReleased(key.getKeyCode());
+        });
+        addFocusListener(new FocusAdapter() {
+            @Override
+            public void focusLost(FocusEvent event) {
+                heldKeys.forEach(states::keyReleased);
+                heldKeys.clear();
+            }
+        });
     }
 
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        clock.start();
+    }
+
+    @Override
+    public void removeNotify() {
+        clock.stop();
+        super.removeNotify();
+    }
+
+    @Override
+    protected void paintComponent(Graphics graphics) {
+        super.paintComponent(graphics);
+        double scale = Math.min((double) getWidth() / WIDTH, (double) getHeight() / HEIGHT);
+        Graphics2D game = (Graphics2D) graphics.create();
+        try {
+            game.translate((getWidth() - WIDTH * scale) / 2, (getHeight() - HEIGHT * scale) / 2);
+            game.scale(scale, scale);
+            game.clipRect(0, 0, WIDTH, HEIGHT);
+            game.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+            game.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+            states.draw(game);
+        } finally {
+            game.dispose();
+        }
+    }
 }

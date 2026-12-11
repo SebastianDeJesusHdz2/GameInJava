@@ -17,9 +17,8 @@ public class Player extends MapObject {
     private long flinchTimer;
     private boolean punching;
     private boolean hit;
-    private boolean jumping;
+    private int jumpBuffer;
     private int punchDamage;
-    private int hitDamage;
     private Physics physics;
     private boolean onGround;
     private ArrayList<BufferedImage[]> sprites;
@@ -36,14 +35,13 @@ public class Player extends MapObject {
         cwidth = 20;
         cheight = 20;
         moveSpeed = 0.3;
-        maxSpeed = 1.6;
+        maxSpeed = 2.1;
         stopSpeed = 0.4;
         jumpStart = -4.8;
         stopJumpSpeed = 0.3;
         facingRight = true;
         health = maxHealth = 5;
         punchDamage = 5;
-        hitDamage = 10;
         physics = new Physics(0.15, 4.0);
         try {
             BufferedImage spritesheet = ImageIO.read(getClass().getResourceAsStream("/Entidades/Santa.png"));
@@ -69,7 +67,8 @@ public class Player extends MapObject {
         animation.setDelay(400);
     }
     public void hit(int damage) {
-        if (flinching || punching) return;
+        if (flinching || dead) return;
+        punching = false;
         health -= damage;
         if (health <= 0) {
             health = 0;
@@ -88,28 +87,34 @@ public class Player extends MapObject {
     public boolean isDead() {
         return dead;
     }
-    public void setPunching(boolean val) {
-        punching = val;
+    public void startPunch() {
+        if (!punching && !hit && !dead) {
+            punching = true;
+            startAction(PUNCH, 55);
+        }
     }
-    public void setHit(boolean val) {
-        hit = val;
-    }
-    public boolean isPunching() {
-        return punching;
+
+    public boolean punchHits(MapObject enemy) {
+        if (!punching || animation.getFrame() < 1 || animation.getFrame() > 3) {
+            return false;
+        }
+        Rectangle body = getRectangle();
+        int reach = 22;
+        int front = facingRight ? body.x + body.width / 2 : body.x + body.width / 2 - reach;
+        return new Rectangle(front, body.y, reach, body.height).intersects(enemy.getRectangle());
     }
     public int getPunchDamage() {
         return punchDamage;
     }
-    public void setJumping(boolean val) {
-        if (onGround) {
-            jumping = val;
-        }
+    @Override
+    public void setJumping(boolean pressed) {
+        jumpBuffer = pressed ? 6 : 0;
     }
     private void getNextPosition() {
-        if (left) {
+        if (left && !right) {
             dx -= moveSpeed;
             if (dx < -maxSpeed) dx = -maxSpeed;
-        } else if (right) {
+        } else if (right && !left) {
             dx += moveSpeed;
             if (dx > maxSpeed) dx = maxSpeed;
         } else {
@@ -121,10 +126,13 @@ public class Player extends MapObject {
                 if (dx > 0) dx = 0;
             }
         }
-        if (jumping && onGround) {
-            dy = jumpStart;
-            jumping = false;
-            onGround = false;
+        if (jumpBuffer > 0) {
+            jumpBuffer--;
+            if (onGround) {
+                dy = jumpStart;
+                jumpBuffer = 0;
+                onGround = false;
+            }
         }
         dy = physics.applyGravity(dy, onGround);
     }
@@ -143,43 +151,35 @@ public class Player extends MapObject {
             if (elapsed > 1000) flinching = false;
         }
         if (hit) {
-            if (currentAction != HIT) {
-                currentAction = HIT;
-                animation.setFrames(sprites.get(HIT));
-                animation.setDelay(100);
-            }
-            if (animation.hasPlayedOnce()) hit = false;
+            startAction(HIT, 100);
         } else if (punching) {
-            if (currentAction != PUNCH) {
-                currentAction = PUNCH;
-                animation.setFrames(sprites.get(PUNCH));
-                animation.setDelay(100);
-            }
-        } else if (jumping || dy > 0) {
-            if (currentAction != JUMP) {
-                currentAction = JUMP;
-                animation.setFrames(sprites.get(JUMP));
-                animation.setDelay(100);
-            }
-        } else if (left || right) {
-            if (currentAction != RUN) {
-                currentAction = RUN;
-                animation.setFrames(sprites.get(RUN));
-                animation.setDelay(50);
-            }
+            startAction(PUNCH, 55);
+        } else if (!onGround) {
+            startAction(JUMP, 65);
+        } else if (dx != 0) {
+            startAction(RUN, 55);
         } else {
-            if (currentAction != IDLE) {
-                currentAction = IDLE;
-                animation.setFrames(sprites.get(IDLE));
-                animation.setDelay(400);
-            }
+            startAction(IDLE, 400);
+        }
+
+        if (!punching && !hit && left != right) {
+            facingRight = right;
         }
         animation.update();
-        if (currentAction != PUNCH && currentAction != HIT) {
-            if (right) facingRight = true;
-            if (left) facingRight = false;
+        if (animation.hasPlayedOnce()) {
+            if (currentAction == PUNCH) punching = false;
+            if (currentAction == HIT) hit = false;
         }
     }
+
+    private void startAction(int action, long delay) {
+        if (currentAction != action || animation.hasPlayedOnce() && action == PUNCH) {
+            currentAction = action;
+            animation.setFrames(sprites.get(action));
+            animation.setDelay(delay);
+        }
+    }
+
     public void draw(Graphics2D g) {
         setMapPosition();
         if (facingRight) {

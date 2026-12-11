@@ -4,7 +4,6 @@ import java.awt.*;
 import java.awt.image.*;
 import java.io.*;
 import javax.imageio.ImageIO;
-import MainPackage.GamePanel;
 
 public class TileMap {
     private double x;
@@ -25,12 +24,16 @@ public class TileMap {
     private Tile[][] tiles;
     private int rowOffset;
     private int colOffset;
+    private final int viewWidth;
+    private final int viewHeight;
     private int numRowsToDraw;
     private int numColsToDraw;
-    public TileMap(int tileSize) {
+    public TileMap(int tileSize, int viewWidth, int viewHeight) {
         this.tileSize = tileSize;
-        numRowsToDraw = GamePanel.HEIGHT / tileSize + 2;
-        numColsToDraw = GamePanel.WIDTH / tileSize + 2;
+        this.viewWidth = viewWidth;
+        this.viewHeight = viewHeight;
+        numRowsToDraw = viewHeight / tileSize + 2;
+        numColsToDraw = viewWidth / tileSize + 2;
         tween = 0.07;
     }
     public int getRawValue(int row, int col) {
@@ -85,9 +88,9 @@ public class TileMap {
             map = new int[numRows][numCols];
             width = numCols * tileSize;
             height = numRows * tileSize;
-            xmin = GamePanel.WIDTH - width;
+            xmin = Math.min(0, viewWidth - width);
             xmax = 0;
-            ymin = GamePanel.HEIGHT - height;
+            ymin = Math.min(0, viewHeight - height);
             ymax = 0;
             String delims = "\\s+";
             for(int row = 0; row < numRows; row++) {
@@ -108,6 +111,8 @@ public class TileMap {
     public int getWidth() { return width; }
     public int getHeight() { return height; }
     public int getType(int row, int col) {
+        if (col < 0 || col >= numCols) return Tile.BLOCKED;
+        if (row < 0 || row >= numRows) return Tile.NORMAL;
         int rc = map[row][col];
         int r = rc / numTilesAcross;
         int c = rc % numTilesAcross;

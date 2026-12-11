@@ -59,7 +59,6 @@ public class Slime extends MapObject {
         animation.setDelay(400);
     }
     private void getNextPosition() {
-        if (dead) return;
         if (facingRight) {
             dx = moveSpeed;
         } else {
@@ -87,28 +86,26 @@ public class Slime extends MapObject {
         dx = 0;
     }
     public void attackPlayer(Player player) {
-        if (intersects(player)) {
+        if (!dead && intersects(player)) {
             player.hit(damage);
         }
     }
-    public void update(Player player) {
+    public void update() {
+        if (dead) {
+            animation.update();
+            return;
+        }
         getNextPosition();
         checkTileMapCollision();
         setPosition(xtemp, ytemp);
-        if (dy > 0 && !falling) {
+        if (dy >= 0 && !falling) {
             onGround = true;
             dy = 0;
             jumping = false;
         } else {
             onGround = false;
         }
-        if (dead) {
-            if (currentAction != DEATH) {
-                currentAction = DEATH;
-                animation.setFrames(sprites.get(DEATH));
-                animation.setDelay(40);
-            }
-        } else if (jumping || dy < 0) {
+        if (!onGround) {
             if (currentAction != JUMP) {
                 currentAction = JUMP;
                 animation.setFrames(sprites.get(JUMP));
@@ -127,16 +124,13 @@ public class Slime extends MapObject {
                 animation.setDelay(400);
             }
         }
-        if (player != null) {
-            attackPlayer(player);
-        }
         animation.update();
     }
     public boolean isDead() {
         return dead;
     }
-    public int getDamage() {
-        return damage;
+    public boolean hasFinishedDying() {
+        return dead && animation.hasPlayedOnce();
     }
     public void draw(Graphics2D g) {
         setMapPosition();
@@ -152,6 +146,10 @@ public class Slime extends MapObject {
     }
     public void resetToInitialPosition() {
         setPosition(initialX, initialY);
+        setVector(0, 0);
+        onGround = false;
+        jumping = false;
+        falling = true;
     }
 }
 

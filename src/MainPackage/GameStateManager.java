@@ -6,6 +6,7 @@ import Niveles.Level1State;
 import Niveles.Level2State;
 import Niveles.Level3State;
 import Menus.Controles;
+import Menus.Creditos;
 import Menus.MenuNiveles;
 import Menus.MenuOpciones;
 import Menus.MenuPrincipal;
@@ -23,6 +24,7 @@ public class GameStateManager {
     public static final int LEVEL3STATE = 6;
     public static final int GAMEOVER = 7;
     public static final int VICTORY = 8;
+    public static final int CREDITOS = 9;
     public GameStateManager() {
         gameStates = new ArrayList<GameState>();
         try {
@@ -36,6 +38,8 @@ public class GameStateManager {
             gameStates.add(new Level3State(this));
             gameStates.add(new GameOverScreen(this));
             gameStates.add(new VictoryScreen(this));
+            gameStates.add(new Creditos(this));
+            setState(MENUSTATE);
         } catch (Exception e) {
             System.err.println("Error inicializacion de estados: " + e.getMessage());
             e.printStackTrace();

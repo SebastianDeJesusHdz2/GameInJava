@@ -1,112 +1,35 @@
-# 🎮 GameInJava - Videojuego en Java
+# Hikari Rebellion
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Estado](https://img.shields.io/badge/Estado-Completo-success?style=for-the-badge)
+Juego de plataformas en Java realizado como **actividad académica para la materia de Programación Orientada a Objetos**. El ejercicio usa clases de Java para organizar estados del juego, personajes, colisiones, animaciones e interfaz.
 
-## 📋 Descripción
+## Jugar en Windows
 
-**GameInJava** es un videojuego completo desarrollado en Java como proyecto final universitario. Este proyecto demuestra el dominio de programación orientada a objetos, manejo de gráficos 2D, y desarrollo de videojuegos en Java.
+Descarga [HikariRebellion.exe](https://media.githubusercontent.com/media/SebastianDeJesusHdz2/GameInJava/master/dist/HikariRebellion.exe) y ábrelo en Windows de 64 bits. El ejecutable incluye Java, música, imágenes y mapas. La primera ventana aparece después de que el programa prepare sus archivos temporales.
 
-El juego incluye mecánicas de movimiento, sistema de colisiones, recursos gráficos personalizados y una interfaz interactiva que ofrece una experiencia de juego entretenida y funcional.
+| Acción | Teclas |
+|---|---|
+| Seleccionar en el menú | ↑ / ↓ y Enter |
+| Moverse | A / D o ← / → |
+| Saltar | W, ↑ o Espacio |
+| Golpear | R |
+| Activar o silenciar música | M |
+| Pausar o continuar | Esc |
+| Volver a la selección de niveles | Q |
 
-## ✨ Características
+Cada nivel empieza con tres vidas. R ejecuta un golpe en la dirección del personaje. En el tercer nivel, llega a la salida antes de que te alcance el jefe.
 
-- 🕹️ **Mecánicas de juego fluidas**: Controles responsivos y gameplay dinámico
-- 🎨 **Gráficos 2D personalizados**: Sprites y recursos visuales incluidos
-- 🏗️ **Arquitectura POO**: Código estructurado con patrones de diseño
-- 💾 **Sistema de recursos**: Gestión eficiente de assets y archivos multimedia
-- 🎯 **Proyecto completo**: Listo para ejecutar y modificar
+## Créditos y licencias
 
-## 🚀 Cómo Ejecutar el Proyecto
+La pantalla **Créditos** del menú principal reconoce a los creadores de los recursos de terceros. En [Licencias](Licencias/RECURSOS.md) puedes consultar las fuentes, los permisos verificados, los recursos con procedencia pendiente y las condiciones de cada licencia.
 
-### Requisitos Previos
+El juego se creó para una entrega escolar. El carácter académico y los créditos no conceden permisos adicionales sobre recursos de terceros. Si eres titular de algún recurso incluido y prefieres que se retire, abre un [issue en el repositorio](https://github.com/SebastianDeJesusHdz2/GameInJava/issues) e indica el archivo o la obra. Puedo retirar el recurso o dar de baja el repositorio si corresponde.
 
-- **Java Development Kit (JDK)** 8 o superior
-- **IDE recomendado**: IntelliJ IDEA, Eclipse, o NetBeans
-- Sistema operativo: Windows, macOS o Linux
+## Compilar desde el código
 
-### Pasos de Instalación
+Abre el proyecto en un IDE con JDK 21, marca `src/` como carpeta de código y `Resource/` como carpeta de recursos. Ejecuta `MainPackage.Main`.
 
-1. **Clonar el repositorio**:
-   ```bash
-   git clone https://github.com/SebastianDeJesusHdz2/GameInJava.git
-   cd GameInJava
-   ```
+Para generar el ejecutable portable en Windows, desde PowerShell ejecuta:
 
-2. **Abrir el proyecto**:
-   - Abre el proyecto en tu IDE favorito
-   - Asegúrate de que el JDK esté configurado correctamente
-
-3. **Ejecutar el juego**:
-   - Busca la clase principal (Main) en el directorio `src`
-   - Ejecuta el método `main()` para iniciar el juego
-   - Alternativamente, ejecuta desde terminal:
-     ```bash
-     javac -d bin src/**/*.java
-     java -cp bin Main
-     ```
-
-## 📁 Estructura del Proyecto
-
+```powershell
+./packaging/Build-Windows.ps1 -JdkPath 'C:/ruta/al/jdk-21'
 ```
-GameInJava/
-│
-├── src/                    # Código fuente del juego
-│   ├── Main.java          # Clase principal
-│   ├── Game.java          # Lógica del juego
-│   ├── entities/          # Personajes y entidades del juego
-│   ├── graphics/          # Renderizado y gráficos
-│   └── utils/             # Utilidades y helpers
-│
-├── Resource/              # Assets del juego
-│   ├── images/           # Sprites e imágenes
-│   ├── sounds/           # Efectos de sonido y música (si aplica)
-│   └── fonts/            # Fuentes personalizadas (si aplica)
-│
-├── .idea/                # Configuración de IntelliJ IDEA
-├── ProyectoFinal.iml    # Archivo de módulo IntelliJ
-└── README.md            # Este archivo
-```
-
-## 🎮 Controles del Juego
-
-- **Flechas / WASD**: Movimiento del personaje
-- **Espacio**: Acción principal
-- **ESC**: Pausar/Menú
-
-*(Nota: Los controles específicos pueden variar, consulta el código para más detalles)*
-
-## 🛠️ Tecnologías Utilizadas
-
-- **Lenguaje**: Java
-- **Gráficos**: Java AWT/Swing
-- **IDE**: IntelliJ IDEA
-- **Control de versiones**: Git & GitHub
-
-## 📚 Aprendizajes del Proyecto
-
-Este proyecto abarca conceptos fundamentales de programación y desarrollo de videojuegos:
-
-- Programación Orientada a Objetos (POO)
-- Manejo de eventos y entrada del usuario
-- Renderizado de gráficos 2D en Java
-- Game loop y actualización de frames
-- Detección de colisiones
-- Gestión de recursos y assets
-- Estructuración de proyectos de software
-
-## 👨‍💻 Autor
-
-**Sebastian De Jesus Hernández**
-- GitHub: [@SebastianDeJesusHdz2](https://github.com/SebastianDeJesusHdz2)
-- Proyecto: Desarrollo Final Universitario
-
-## 📄 Licencia
-
-Este proyecto fue desarrollado con fines académicos y de portafolio personal.
-
----
-
-⭐ Si te gusta este proyecto, no olvides darle una estrella en GitHub!
-
-**Desarrollado con ☕ y Java**

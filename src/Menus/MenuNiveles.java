@@ -7,7 +7,6 @@ import Graficos.Background;
 import MainPackage.GameState;
 import MainPackage.GameStateManager;
 import Musica.MusicPlayer;
-import Musica.VolumeManager;
 
 public class MenuNiveles extends GameState {
     private Background bg;
@@ -25,7 +24,7 @@ public class MenuNiveles extends GameState {
     public MenuNiveles(GameStateManager gsm) {
         this.gsm = gsm;
         try {
-            bg = new Background("/Backgrounds/menuniveles.gif", 1);
+            bg = new Background("/Backgrounds/MenuNiveles.gif", 1);
             bg.setPosition(1280, 720);
             bg.setVector(0, 0);
             titleColor = new Color(0, 0, 0, 255);
@@ -42,7 +41,6 @@ public class MenuNiveles extends GameState {
     public void init() {
         musicPlayer = new MusicPlayer("/Music/e.q.citymix2.wav");
         musicPlayer.playLoop();
-        VolumeManager.registerMusicPlayer(musicPlayer);
     }
     public void update() {
         bg.update();
@@ -77,12 +75,8 @@ public class MenuNiveles extends GameState {
                 gsm.setState(GameStateManager.LEVEL3STATE);
                 break;
             case 3:
-                gsm.setState(GameStateManager.MENUSTATE);
-                GameState menuPrincipal = gsm.getGameState(GameStateManager.MENUSTATE);
-                if (menuPrincipal instanceof MenuPrincipal) {
-                    ((MenuPrincipal) menuPrincipal).onReturnToMenuPrincipal();
-                }
                 musicPlayer.stop();
+                gsm.setState(GameStateManager.MENUSTATE);
                 break;
         }
     }

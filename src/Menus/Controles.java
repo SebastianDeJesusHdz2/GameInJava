@@ -15,10 +15,10 @@ public class Controles extends GameState {
             "Volver"
     };
     private String[] controles = {
-            "Movimiento: Flechas izq. y der.",
-            "Saltar: Tecla W",
+            "Moverse: A / D o flechas izquierda / derecha",
+            "Saltar: W, flecha arriba o espacio",
             "Golpear: Tecla R",
-            "Poner musica: Tecla M",
+            "Activar o silenciar música: M",
             "Pausar nivel: Tecla ESC",
             "Salir del nivel: Tecla Q"
     };

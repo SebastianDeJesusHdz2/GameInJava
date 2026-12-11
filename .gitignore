@@ -18,7 +18,8 @@ bin/
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
-/dist/
+/dist/*
+!/dist/HikariRebellion.exe
 /nbdist/
 /.nb-gradle/
 

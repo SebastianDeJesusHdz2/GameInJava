@@ -55,17 +55,17 @@ public abstract class MapObject {
     }
     public Rectangle getRectangle() {
         return new Rectangle(
-                (int)x - cwidth,
-                (int)y - cheight,
+                (int)x - cwidth / 2,
+                (int)y - cheight / 2,
                 cwidth,
                 cheight
         );
     }
     public void calculateCorners(double x, double y) {
-        int leftTile = (int)(x - cwidth / 2) / tileSize;
-        int rightTile = (int)(x + cwidth / 2 - 1) / tileSize;
-        int topTile = (int)(y - cheight / 2) / tileSize;
-        int bottomTile = (int)(y + cheight / 2 - 1) / tileSize;
+        int leftTile = tileIndex(x - cwidth / 2.0);
+        int rightTile = tileIndex(x + cwidth / 2.0 - 1);
+        int topTile = tileIndex(y - cheight / 2.0);
+        int bottomTile = tileIndex(y + cheight / 2.0 - 1);
         int tl = tileMap.getType(topTile, leftTile);
         int tr = tileMap.getType(topTile, rightTile);
         int bl = tileMap.getType(bottomTile, leftTile);
@@ -75,59 +75,38 @@ public abstract class MapObject {
         bottomLeft = bl == Tile.BLOCKED;
         bottomRight = br == Tile.BLOCKED;
     }
-    public void checkTileMapCollision() {
-        currCol = (int)x / tileSize;
-        currRow = (int)y / tileSize;
-        xdest = x + dx;
-        ydest = y + dy;
-        xtemp = x;
-        ytemp = y;
-        calculateCorners(x, ydest);
-        if(dy < 0) {
-            if(topLeft || topRight) {
-                dy = 0;
-                ytemp = currRow * tileSize + cheight / 2;
-            }
-            else {
-                ytemp += dy;
-            }
-        }
-        if(dy > 0) {
-            if(bottomLeft || bottomRight) {
-                dy = 0;
-                falling = false;
-                ytemp = (currRow + 1) * tileSize - cheight / 2;
-            }
-            else {
-                ytemp += dy;
-            }
-        }
-        calculateCorners(xdest, y);
-        if(dx < 0) {
-            if(topLeft || bottomLeft) {
-                dx = 0;
-                xtemp = currCol * tileSize + cwidth / 2;
-            }
-            else {
-                xtemp += dx;
-            }
-        }
-        if(dx > 0) {
-            if(topRight || bottomRight) {
-                dx = 0;
-                xtemp = (currCol + 1) * tileSize - cwidth / 2;
-            }
-            else {
-                xtemp += dx;
-            }
-        }
-        if(!falling) {
-            calculateCorners(x, ydest + 1);
-            if(!bottomLeft && !bottomRight) {
-                falling = true;
-            }
-        }
+    private int tileIndex(double coordinate) {
+        return (int) Math.floor(coordinate / tileSize);
     }
+
+    public void checkTileMapCollision() {
+        double halfWidth = cwidth / 2.0;
+        double halfHeight = cheight / 2.0;
+        xtemp = x + dx;
+        ytemp = y + dy;
+
+        calculateCorners(x, ytemp);
+        if (dy < 0 && (topLeft || topRight)) {
+            ytemp = (tileIndex(ytemp - halfHeight) + 1) * tileSize + halfHeight;
+            dy = 0;
+        } else if (dy > 0 && (bottomLeft || bottomRight)) {
+            ytemp = tileIndex(ytemp + halfHeight - 1) * tileSize - halfHeight;
+            dy = 0;
+        }
+
+        calculateCorners(xtemp, ytemp);
+        if (dx < 0 && (topLeft || bottomLeft)) {
+            xtemp = (tileIndex(xtemp - halfWidth) + 1) * tileSize + halfWidth;
+            dx = 0;
+        } else if (dx > 0 && (topRight || bottomRight)) {
+            xtemp = tileIndex(xtemp + halfWidth - 1) * tileSize - halfWidth;
+            dx = 0;
+        }
+
+        calculateCorners(xtemp, ytemp + 1);
+        falling = dy < 0 || !(bottomLeft || bottomRight);
+    }
+
     public int getx() { return (int)x; }
     public int gety() { return (int)y; }
     public int getWidth() { return width; }

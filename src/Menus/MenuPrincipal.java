@@ -7,7 +7,6 @@ import Graficos.Background;
 import MainPackage.GameState;
 import MainPackage.GameStateManager;
 import Musica.MusicPlayer;
-import Musica.VolumeManager;
 
 public class MenuPrincipal extends GameState {
     private Background bg;
@@ -15,17 +14,17 @@ public class MenuPrincipal extends GameState {
     private String[] mainOptions = {
             "Niveles",
             "Opciones",
+            "Créditos",
             "Salir"
     };
     private Color titleColor;
     private Font titleFont;
     private Font menuFont;
     private MusicPlayer musicPlayer;
-    private MusicPlayer savedMusicPlayer;
     public MenuPrincipal(GameStateManager gsm) {
         this.gsm = gsm;
         try {
-            bg = new Background("/Backgrounds/menu.gif", 1);
+            bg = new Background("/Backgrounds/Menu.gif", 1);
             bg.setPosition(1280, 720);
             bg.setVector(0, 0);
             titleColor = new Color(255, 255, 255);
@@ -36,13 +35,13 @@ public class MenuPrincipal extends GameState {
             customFont = Font.createFont(Font.TRUETYPE_FONT, is);
             menuFont = customFont.deriveFont(Font.PLAIN, 32);
             musicPlayer = new MusicPlayer("/Music/Menu.wav");
-            musicPlayer.playLoop();
-            VolumeManager.registerMusicPlayer(musicPlayer);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
-    public void init() {}
+    public void init() {
+        musicPlayer.playLoop();
+    }
     public void update() {
         bg.update();
     }
@@ -58,22 +57,24 @@ public class MenuPrincipal extends GameState {
             } else {
                 g.setColor(Color.GREEN);
             }
-            g.drawString(mainOptions[i], 600, 360 + i * 30);
+            g.drawString(mainOptions[i], 600, 370 + i * 38);
         }
     }
     private void select() {
         switch (currentChoice) {
             case 0:
-                savedMusicPlayer=musicPlayer;
                 musicPlayer.stop();
                 gsm.setState(GameStateManager.MENULEVELS);
                 break;
             case 1:
-                savedMusicPlayer=musicPlayer;
                 musicPlayer.stop();
                 gsm.setState(GameStateManager.MENUOPCIONES);
                 break;
             case 2:
+                musicPlayer.stop();
+                gsm.setState(GameStateManager.CREDITOS);
+                break;
+            case 3:
                 musicPlayer.stop();
                 System.exit(0);
                 break;
@@ -97,10 +98,4 @@ public class MenuPrincipal extends GameState {
         }
     }
     public void keyReleased(int k) {}
-    public void onReturnToMenuPrincipal() {
-        if (savedMusicPlayer != null) {
-            musicPlayer=savedMusicPlayer;
-            musicPlayer.playLoop();
-        }
-    }
 }
