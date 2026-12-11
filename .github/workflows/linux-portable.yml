@@ -1,0 +1,49 @@
+name: Linux portable smoke test
+
+on:
+  push:
+    paths:
+      - 'dist/HikariRebellion-linux-x86_64.run'
+      - 'packaging/LinuxLauncher.sh'
+      - 'packaging/Smoke-Linux.sh'
+      - '.github/workflows/linux-portable.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: debian:bookworm-slim
+            runtime: glibc
+            dependencies: >-
+              apt-get update -qq &&
+              apt-get install -y -qq --no-install-recommends
+              xvfb xdotool fontconfig fonts-dejavu-core
+              libxext6 libxrender1 libxtst6 libxi6 libasound2
+          - image: alpine:3.23
+            runtime: musl
+            dependencies: >-
+              apk add --no-cache xvfb xdotool fontconfig font-dejavu
+              libx11 libxext libxrender libxtst libxi alsa-lib libstdc++
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch Linux executable
+        run: git lfs pull --include=dist/HikariRebellion-linux-x86_64.run --exclude=
+      - name: Launch with the bundled Java on ${{ matrix.image }}
+        env:
+          IMAGE: ${{ matrix.image }}
+          RUNTIME: ${{ matrix.runtime }}
+          DEPENDENCIES: ${{ matrix.dependencies }}
+        run: |
+          docker run --rm --mount "type=bind,src=$PWD,dst=/game,readonly" \
+            -e RUNTIME -e DEPENDENCIES "$IMAGE" sh -ec '
+              sh -ec "$DEPENDENCIES"
+              cd /game
+              sh packaging/Smoke-Linux.sh "$RUNTIME"
+            '
